@@ -40,9 +40,12 @@ main:focus, h2:focus, .scroll-text section:focus { outline: none; }
 #results .none { padding: 8px 12px; color: var(--soft); }
 
 /* דף הבית */
-.hero { display: flex; align-items: center; justify-content: center; gap: clamp(20px, 4vw, 56px); padding: clamp(20px, 3vw, 36px) 20px 70px; background: var(--sun); }
+.hero { display: flex; align-items: center; justify-content: center; gap: clamp(20px, 4vw, 56px); padding: clamp(20px, 3vw, 36px) 20px 70px; background: linear-gradient(180deg, #d6efff, #a9dcfb); border-block-end: 4px solid #fff; }
 .hero img { inline-size: clamp(190px, 26vw, 310px); flex: none; }
-.hero h1 { font-size: clamp(2.6rem, 6.4vw, 4.8rem); line-height: 1.05; }
+.hero h1 { font-size: clamp(3.2rem, 8.6vw, 6.6rem); font-weight: 700; line-height: 1; color: #16287a; letter-spacing: -.01em; text-shadow: 0 3px 0 #fff, 0 8px 18px #16287a33; }
+/* דף הבית: רקע מלא באייקונים של כל היחידות */
+body.home { --page: #e4f3fe; }
+body.home::before { background-size: 560px 288px; opacity: .55; }
 .hero p { margin: 12px 0 0; font-size: 1.3rem; max-inline-size: 27em; }
 .hero .progress { display: flex; align-items: center; gap: 14px; font-size: 1.1rem; font-weight: 600; flex-wrap: wrap; }
 .bar { inline-size: 200px; block-size: 14px; background: #fff; border-radius: 9px; overflow: hidden; }
