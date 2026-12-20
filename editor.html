@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>עורך הסיכומים | אזרחות לבגרות</title>
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Fredoka:wght@500;600&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .ed { max-inline-size: 940px; margin: 32px auto 120px; inline-size: calc(100% - 32px); }
+    .ed h1 { font-size: 2.4rem; }
+    .ed h2 { font-size: 1.5rem; margin-block: 32px 4px; }
+    .ed section { background: var(--paper); border-radius: 16px; padding: 18px 22px; margin-block-start: 14px; }
+    .ed label { font-weight: 600; display: block; }
+    .ed input, .ed select, .ed textarea { inline-size: 100%; padding: 8px 12px; border: 1.5px solid #8d83a8; border-radius: 10px; background: #fff; font-weight: 400; }
+    .ed textarea { min-block-size: 340px; line-height: 1.6; margin-block-start: 8px; }
+    .hint { color: var(--soft); margin: 2px 0 10px; font-size: 1rem; }
+    .btn { border: 2px solid var(--violet); background: #fff; color: var(--violet); font-weight: 700; border-radius: 99px; padding: 6px 18px; text-decoration: none; }
+    .btn.main { background: var(--violet); color: #fff; }
+    .btn:hover { filter: brightness(1.12); }
+    .save { position: fixed; inset-inline: 0; inset-block-end: 0; background: var(--paper); border-block-start: 1px solid var(--line); padding: 12px 20px; display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; align-items: center; z-index: 10; }
+    #status { min-inline-size: 12em; }
+    @media (max-width: 620px) { .ed { margin-block-end: 220px; } }
+  </style>
+</head>
+<body>
+  <header class="top"><a class="brand" href="index.html"><img src="assets/logo.png" alt="" width="48" height="48">אזרחות לבגרות</a></header>
+  <main class="ed">
+    <h1>עורך הסיכומים</h1>
+    <p>כאן עורכים את הסיכומים של כל יחידה. השינויים נשמרים כטיוטה בדפדפן הזה בלבד. כדי שהתלמידים יראו אותם: מורידים את הקובץ <b dir="ltr">my-content.js</b> ומחליפים בו את הקובץ שבתיקייה <b dir="ltr">data</b> של האתר.</p>
+    <label for="unit">יחידה</label>
+    <select id="unit"></select>
+    <h2>עריכת הסיכום</h2>
+    <section>
+      <label for="sub">נושא</label>
+      <select id="sub"></select>
+      <p class="hint">### בתחילת שורה – כותרת. מקף ורווח – רשימה. **מילה** – הדגשה. &gt; – טיפ. ! – עדכון. | – טבלה. &amp; – דוגמה.<br>% מושג :: הגדרה. + כותרת :: כרטיס (אפשר אימוג'י לפני הכותרת). ~ שלב :: הסבר. = ראשי תיבות :: מילה | מילה. שורה שמתחילה ב-@ מציגה איור, ואין לשנות אותה.</p>
+      <textarea id="body" aria-label="טקסט הסיכום"></textarea>
+      <button type="button" class="btn" id="reset">שחזור הטקסט המקורי</button>
+    </section>
+  </main>
+  <div class="save">
+    <button type="button" class="btn main" id="download">הורדת my-content.js</button>
+    <a class="btn" id="preview" href="index.html?preview=1">תצוגה מקדימה</a>
+    <button type="button" class="btn" id="discard">מחיקת הטיוטה</button>
+    <span id="status" role="status"></span>
+  </div>
+  <script src="data/units-1.js"></script>
+  <script src="data/units-2.js"></script>
+  <script src="data/units-3.js"></script>
+  <script src="data/my-content.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/editor.js"></script>
+</body>
+</html>
