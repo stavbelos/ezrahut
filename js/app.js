@@ -7,6 +7,17 @@
     const a = ART[u.id].replace(/^<svg[^>]*>|<\/svg>$/g, '');
     return `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="380" height="330"><g transform="translate(14 18) rotate(-9 80 60)">${a}</g><g transform="translate(204 182) rotate(8 80 60)">${a}</g></svg>`)}")`;
   };
+  /* רקע דף הבית: כל האייקונים של היחידות, בשורות מוזזות */
+  const homePattern = () => {
+    let g = '';
+    UNITS.forEach((u, i) => {
+      const a = ART[u.id].replace(/^<svg[^>]*>|<\/svg>$/g, '');
+      const col = i % 5, row = Math.floor(i / 5);
+      const x = col * 140 + (row % 2) * 70 + 8, y = row * 120 + 14, r = (i % 3 - 1) * 9;
+      g += `<g transform="translate(${x} ${y}) scale(.62) rotate(${r} 80 60)">${a}</g>`;
+    });
+    return `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="700" height="360">${g}</svg>`)}")`;
+  };
   const preview = new URLSearchParams(location.search).has('preview');
   const published = window.MY_CONTENT || { text: {} };
   const content = preview ? store.get(DRAFT_KEY, published) : published;
@@ -218,13 +229,15 @@
 
   /* ---------- ניווט ---------- */
   let current = null;
+  const homeBg = homePattern();
   function route() {
     const [id, sub] = location.hash.replace(/^#\/?/, '').split('/').map(decodeURIComponent);
     const u = UNITS.find(x => x.id === id);
     if (u && current === u.id) { if (sub) goTo(sub); else scrollTo(0, 0); return; }
     current = u ? u.id : null;
     document.body.style.setProperty('--page', u ? `color-mix(in srgb, ${THEME[u.id][3]} 62%, #fff)` : '');
-    document.body.style.setProperty('--pattern', u ? pattern(u) : 'none');
+    document.body.style.setProperty('--pattern', u ? pattern(u) : id ? 'none' : homeBg);
+    document.body.classList.toggle('home', !u && !id);
     scrollTo(0, 0);
     if (u) unit(u, sub); else if (id === 'glossary') glossary(); else home();
   }
