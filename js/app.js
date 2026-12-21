@@ -2,7 +2,7 @@
   const { esc, render, DRAFT_KEY, store } = window.Site;
   const UNITS = window.UNITS, { THEME, ART, QUESTIONS } = window;
   /* צבעי היחידה ורקע מצויר מתוך האיור שלה */
-  const colors = u => { const t = THEME[u.id]; return `--c:${t[0]};--c2:${t[1]};--c3:${t[2]};--hi:${t[3]}`; };
+  const colors = u => { const t = THEME[u.id]; const m = c => `color-mix(in srgb, ${c} 72%, #5a5f85)`; const b = c => `color-mix(in srgb, ${c} 21%, #fff)`; return `--b1:${b(t[0])};--b2:${b(t[1])};--b3:${b(t[2])};--c:${m(t[0])};--c2:${m(t[1])};--c3:${m(t[2])};--hi:color-mix(in srgb, ${t[3]} 68%, #fff)`; };
   const pattern = u => {
     const a = ART[u.id].replace(/^<svg[^>]*>|<\/svg>$/g, '');
     return `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="380" height="330"><g transform="translate(14 18) rotate(-9 80 60)">${a}</g><g transform="translate(204 182) rotate(8 80 60)">${a}</g></svg>`)}")`;
@@ -35,7 +35,6 @@
     const n = UNITS.filter(u => done[u.id]).length;
     main.innerHTML = `
       <section class="hero">
-        <img src="assets/logo.png" width="584" height="584" alt="לקראת הבגרות באזרחות – אתר למידה והכנה">
         <div>
           <h1>אזרחות לבגרות</h1>
           <p>כל החומר לבגרות באזרחות, מסודר במגירות. פותחים מגירה, לומדים, ומסמנים שסיימתם.</p>
@@ -235,7 +234,7 @@
     const u = UNITS.find(x => x.id === id);
     if (u && current === u.id) { if (sub) goTo(sub); else scrollTo(0, 0); return; }
     current = u ? u.id : null;
-    document.body.style.setProperty('--page', u ? `color-mix(in srgb, ${THEME[u.id][3]} 62%, #fff)` : '');
+    document.body.style.setProperty('--page', u ? `color-mix(in srgb, ${THEME[u.id][3]} 32%, #fff)` : '');
     document.body.style.setProperty('--pattern', u ? pattern(u) : id ? 'none' : homeBg);
     document.body.classList.toggle('home', !u && !id);
     scrollTo(0, 0);
