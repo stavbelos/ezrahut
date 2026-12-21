@@ -19,26 +19,46 @@
     boundaries:     ['#b51d1d', '#33427a', '#8f5600', '#ffc0b0']
   };
 
-  /* ---------- איור לכל יחידה ---------- */
-  const art = (body) => `<svg viewBox="0 0 160 120" aria-hidden="true">${body}</svg>`;
-  const man = (x, y, c, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})"><circle cx="0" cy="-17" r="8" fill="#ffe0c2"/><path d="M-13 14V6a13 13 0 0 1 26 0v8z" fill="${c}"/></g>`;
-  window.ART = {
-    background: art(`<rect x="22" y="34" width="84" height="58" rx="6" fill="#fff6e4"/><path d="M22 38l42 32 42-32" fill="none" stroke="#e0a35c" stroke-width="4"/><circle cx="64" cy="70" r="10" fill="#d93a3a"/><path d="M60 70l3 3 6-6" stroke="#fff" stroke-width="2.5" fill="none"/><g transform="translate(112 18)"><path d="M14 0a16 16 0 0 1 16 16c0 12-16 28-16 28S-2 28-2 16A16 16 0 0 1 14 0z" fill="#ffd166"/><circle cx="14" cy="16" r="6" fill="#7a2fb5"/></g><path d="M112 98q14-14 34-10" stroke="#9fe0c0" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M122 92l-2-12M132 88l2-12" stroke="#9fe0c0" stroke-width="5" stroke-linecap="round"/>`),
-    declaration: art(`<rect x="40" y="16" width="72" height="88" fill="#fff0c9"/><rect x="32" y="10" width="88" height="13" rx="6.5" fill="#d99b3d"/><rect x="32" y="97" width="88" height="13" rx="6.5" fill="#d99b3d"/><path d="M52 36h50M52 46h50M60 56h42M52 66h50M70 76h32" stroke="#6b5a8e" stroke-width="3.5" stroke-linecap="round"/><circle cx="56" cy="84" r="8" fill="#d93a3a"/><path d="M146 16c-18 8-28 26-32 52 12-12 30-24 32-52z" fill="#9fdcff"/><path d="M112 76l14-30" stroke="#fff" stroke-width="3"/>`),
-    'jewish-state': art(`<g fill="none" stroke="#ffd166" stroke-width="5" stroke-linecap="round"><path d="M80 30v66M66 34a14 22 0 0 0 28 0M50 34a30 38 0 0 0 60 0M34 34a46 54 0 0 0 92 0"/><path d="M62 100h36" stroke-width="9"/></g><g fill="#ff9d4d"><path d="M80 10q7 9 0 15q-7-6 0-15zM66 14q7 9 0 15q-7-6 0-15zM94 14q7 9 0 15q-7-6 0-15zM50 14q7 9 0 15q-7-6 0-15zM110 14q7 9 0 15q-7-6 0-15zM34 14q7 9 0 15q-7-6 0-15zM126 14q7 9 0 15q-7-6 0-15z"/></g>`),
-    visions: art(`<path d="M14 98h132" stroke="#fff" stroke-width="6" stroke-linecap="round"/><g><circle cx="22" cy="98" r="8" fill="#ffd166"/><circle cx="51" cy="98" r="8" fill="#ff9db0"/><circle cx="80" cy="98" r="8" fill="#9fdcff"/><circle cx="109" cy="98" r="8" fill="#9cf0cb"/><circle cx="138" cy="98" r="8" fill="#d8c2ff"/></g><path d="M16 22h46a8 8 0 0 1 8 8v18a8 8 0 0 1-8 8H36L24 68V56h-8a8 8 0 0 1-8-8V30a8 8 0 0 1 8-8z" fill="#ffd166"/><path d="M98 12h46a8 8 0 0 1 8 8v22a8 8 0 0 1-8 8h-6v12l-14-12H98a8 8 0 0 1-8-8V20a8 8 0 0 1 8-8z" fill="#fff"/><path d="M22 36h34M22 45h22" stroke="#7a4b00" stroke-width="4" stroke-linecap="round"/><path d="M104 26h34M104 36h22" stroke="#8226c9" stroke-width="4" stroke-linecap="round"/>`),
-    diaspora: art(`<circle cx="70" cy="62" r="42" fill="#9fdcff"/><path d="M46 32c14-8 26 2 22 12s-18 6-20 16-14 4-18-4 4-18 16-24zM78 58c12-8 28-2 30 8s-12 28-22 26-4-12-10-18 -6-12 2-16z" fill="#8fdc9a"/><path d="M34 88C54 108 120 92 132 40" fill="none" stroke="#ffd166" stroke-width="4" stroke-dasharray="7 7"/><path d="M118 34l30-18-10 34-8-11z" fill="#fff"/><path d="M70 72c-12-9-15-14-15-20a8 8 0 0 1 15-4 8 8 0 0 1 15 4c0 6-3 11-15 20z" fill="#e8365d"/>`),
-    nationalism: art(`<path d="M36 12v92" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M38 16c22-12 34 10 58 0v36c-24 10-36-12-58 0z" fill="#ffd166"/><path d="M38 28c22-12 34 10 58 0v12c-24 10-36-12-58 0z" fill="#fff"/>${man(62, 92, '#9cf0cb')}${man(90, 92, '#9fdcff')}${man(118, 92, '#ffb3d1')}${man(140, 92, '#d8c2ff', .85)}`),
-    minorities: art(`<circle cx="80" cy="60" r="50" fill="#ffffff2e"/>${man(44, 66, '#ffd166', 1.15)}${man(80, 46, '#9fdcff', 1.15)}${man(116, 66, '#ffb3d1', 1.15)}${man(80, 96, '#d8c2ff', 1.15)}<path d="M56 76l12 10M104 76l-12 10M58 52l8-5M102 52l-8-5" stroke="#fff" stroke-width="4" stroke-linecap="round"/>`),
-    rights: art(`<path d="M80 8l44 14v34c0 28-20 46-44 56-24-10-44-28-44-56V22z" fill="#fff"/><path d="M80 18l34 11v28c0 21-15 35-34 44z" fill="#ffe0ec"/><path d="M80 86C58 70 52 60 52 50a14 14 0 0 1 28-5 14 14 0 0 1 28 5c0 10-6 20-28 36z" fill="#e8365d"/><path d="M18 34l8 4M14 56h9M142 34l-8 4M146 56h-9" stroke="#ffd166" stroke-width="5" stroke-linecap="round"/>`),
-    principles: art(`<path d="M28 56h104v48a6 6 0 0 1-6 6H34a6 6 0 0 1-6-6z" fill="#fff"/><path d="M20 46h120v14H20z" fill="#bdf5e8"/><path d="M54 50h52v6H54z" fill="#0f6f67"/><path d="M60 10h40v42H60z" fill="#ffd166"/><path d="M69 30l8 8 15-17" fill="none" stroke="#0f6f67" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M62 86l12 11 24-24" fill="none" stroke="#e8365d" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>`),
-    economy: art(`<path d="M80 26v72M30 38l100-14" stroke="#fff" stroke-width="6" stroke-linecap="round"/><path d="M56 104h48" stroke="#fff" stroke-width="8" stroke-linecap="round"/><path d="M10 76a21 13 0 0 0 42 0z" fill="#9cf0cb"/><path d="M31 38L12 76M31 38l19 38M129 24l-19 38M129 24l19 38" stroke="#fff" stroke-width="2.5"/><path d="M108 62a21 13 0 0 0 42 0z" fill="#9fdcff"/><g fill="#ffd166" stroke="#b97700" stroke-width="2"><ellipse cx="129" cy="60" rx="13" ry="5"/><ellipse cx="129" cy="53" rx="13" ry="5"/><ellipse cx="129" cy="46" rx="13" ry="5"/></g><path d="M31 74c-9-7-12-10-12-15a6 6 0 0 1 12-2 6 6 0 0 1 12 2c0 5-3 8-12 15z" fill="#e8365d"/>`),
-    constitution: art(`<g stroke="#5a27b8" stroke-width="2"><rect x="26" y="82" width="48" height="22" rx="3" fill="#ffd166"/><rect x="78" y="82" width="48" height="22" rx="3" fill="#9cf0cb"/><rect x="40" y="58" width="48" height="22" rx="3" fill="#ffb3d1"/><rect x="92" y="58" width="34" height="22" rx="3" fill="#9fdcff"/></g><rect x="52" y="34" width="48" height="22" rx="3" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="6 5"/><g transform="translate(106 8) rotate(12)"><rect width="36" height="44" rx="3" fill="#fff"/><path d="M8 12h20M8 20h20M8 28h13" stroke="#6730cf" stroke-width="3" stroke-linecap="round"/></g>`),
-    knesset: art(`<rect x="14" y="36" width="132" height="13" rx="2" fill="#fff"/><g fill="#d6fbea"><rect x="22" y="49" width="9" height="44"/><rect x="40" y="49" width="9" height="44"/><rect x="58" y="49" width="9" height="44"/><rect x="76" y="49" width="9" height="44"/><rect x="94" y="49" width="9" height="44"/><rect x="112" y="49" width="9" height="44"/><rect x="130" y="49" width="9" height="44"/></g><path d="M8 93h144v13H8z" fill="#ffd166"/><path d="M80 36V8" stroke="#fff" stroke-width="4"/><path d="M82 9h28v18H82z" fill="#fff"/><path d="M82 12h28M82 24h28" stroke="#2c6bdc" stroke-width="2.5"/><circle cx="96" cy="18" r="3" fill="none" stroke="#2c6bdc" stroke-width="1.6"/>`),
-    government: art(`<ellipse cx="80" cy="78" rx="52" ry="20" fill="#ffd9a8"/><ellipse cx="80" cy="74" rx="52" ry="20" fill="#fff"/>${man(80, 42, '#ffd166', 1.15)}${man(42, 50, '#9fdcff')}${man(118, 50, '#9cf0cb')}<g fill="#d8c2ff"><path d="M26 106a14 14 0 0 1 28 0v6H26z"/><path d="M66 112a14 14 0 0 1 28 0v2H66z"/><path d="M106 106a14 14 0 0 1 28 0v6h-28z"/></g><g fill="#ffe0c2"><circle cx="40" cy="86" r="8"/><circle cx="80" cy="91" r="8"/><circle cx="120" cy="86" r="8"/></g><path d="M62 72h14v8H62zM86 72h14v8H86z" fill="#ffbcc6"/>`),
-    judiciary: art(`<path d="M80 14v82M34 30h92" stroke="#ffd166" stroke-width="6" stroke-linecap="round"/><circle cx="80" cy="16" r="7" fill="#fff"/><path d="M34 30L18 68h32zM126 30l-16 38h32z" fill="none" stroke="#fff" stroke-width="2.5"/><path d="M14 68a20 13 0 0 0 40 0zM106 68a20 13 0 0 0 40 0z" fill="#bcc5ff"/><path d="M54 100h52v10H54z" fill="#ffd166"/>`),
-    boundaries: art(`<path d="M80 8l44 14v34c0 28-20 46-44 56-24-10-44-28-44-56V22z" fill="#ffd166"/><path d="M80 19l34 11v26c0 22-15 36-34 45-19-9-34-23-34-45V30z" fill="#fff"/><rect x="62" y="54" width="36" height="28" rx="5" fill="#b51d1d"/><path d="M69 54v-8a11 11 0 0 1 22 0v8" fill="none" stroke="#b51d1d" stroke-width="6"/><circle cx="80" cy="66" r="4" fill="#fff"/><path d="M78 66h4v9h-4z" fill="#fff"/>`)
+  /* ---------- איור לכל יחידה, בסגנון עפרונות צבעוניים ----------
+     S(צבע, צורה) מצייר צורה עם קווקוו וקו מתאר. L(צבע, קו, עובי) מצייר קו. הצבעים: [בהיר, כהה] */
+  const PENCIL = {
+    y: ['#ffe6a3', '#b98a2e'], r: ['#f8b4b0', '#b4565a'], b: ['#b9d7f3', '#4f7bad'], g: ['#c0e2ba', '#578f5c'], p: ['#d9caef', '#7f63ab'],
+    k: ['#f9cbdb', '#b8628a'], o: ['#fccfa6', '#bb7238'], w: ['#fffdf6', '#7b7490'], n: ['#e3c6a2', '#8f6842'], s: ['#fce3cc', '#b08260'], t: ['#b7e3dc', '#458880']
   };
+  const S = (c, d) => `<path d="${d}" fill="${PENCIL[c][0]}"/><path d="${d}" fill="url(#~${c})" stroke="${PENCIL[c][1]}" stroke-width="2.2" stroke-linejoin="round"/>`;
+  const L = (c, d, w = 2.4) => `<path d="${d}" fill="none" stroke="${PENCIL[c][1]}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>` + (w > 4 ? `<path d="${d}" fill="none" stroke="${PENCIL[c][0]}" stroke-width="${w - 3}" stroke-linecap="round" stroke-linejoin="round"/>` : '');
+  const R = (x, y, w, h) => `M${x} ${y}h${w}v${h}h${-w}z`;
+  const E = (x, y, a, b = a) => `M${x - a} ${y}a${a} ${b} 0 1 0 ${2 * a} 0a${a} ${b} 0 1 0 ${-2 * a} 0z`;
+  const heart = (x, y, s) => `M${x} ${y + 18 * s}c${-14 * s} ${-11 * s} ${-19 * s} ${-18 * s} ${-19 * s} ${-26 * s}a${9.5 * s} ${9.5 * s} 0 0 1 ${19 * s} ${-3 * s}a${9.5 * s} ${9.5 * s} 0 0 1 ${19 * s} ${3 * s}c0 ${8 * s} ${-5 * s} ${15 * s} ${-19 * s} ${26 * s}z`;
+  const man = (x, y, c, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})">${S(c, 'M-13 14V6a13 13 0 0 1 26 0v8z')}${S('s', E(0, -17, 8))}</g>`;
+  const flames = [34, 50, 66, 80, 94, 110, 126].map(x => S('o', `M${x} 11q7 9 0 15q-7-6 0-15z`)).join('');
+  const shield = 'M80 8l44 14v34c0 28-20 46-44 56-24-10-44-28-44-56V22z';
+  const DRAW = {
+    background: S('w', R(20, 38, 86, 58)) + L('w', 'M21 40l42 32 42-32') + S('r', E(63, 74, 10)) + L('r', 'M58 74l4 4 7-8') + S('y', 'M126 14a16 16 0 0 1 16 16c0 12-16 28-16 28s-16-16-16-28a16 16 0 0 1 16-16z') + S('p', E(126, 30, 6)) + L('g', 'M110 106q16-14 40-12') + S('g', 'M122 98q-12-5-9-18 12 5 9 18z') + S('g', 'M136 94q-6-11 4-20 8 12-4 20z'),
+    declaration: S('w', R(42, 20, 70, 80)) + S('n', R(32, 9, 90, 13)) + S('n', R(32, 98, 90, 13)) + L('w', 'M52 36h50M52 46h46M58 56h44M52 66h50M74 76h28') + S('r', E(59, 84, 8)) + S('b', 'M148 14c-18 8-28 26-32 52 12-12 30-24 32-52z') + L('b', 'M108 82l32-54'),
+    'jewish-state': L('y', 'M80 30v66M66 34a14 22 0 0 0 28 0M50 34a30 38 0 0 0 60 0M34 34a46 54 0 0 0 92 0', 7) + S('y', 'M58 96h44l5 12H53z') + flames,
+    visions: L('n', 'M14 100h132', 6) + ['y', 'k', 'b', 'g', 'p'].map((c, i) => S(c, E(22 + i * 29, 100, 8.5))).join('') + S('y', 'M16 24h46a8 8 0 0 1 8 8v18a8 8 0 0 1-8 8H36L24 70V58h-8a8 8 0 0 1-8-8V32a8 8 0 0 1 8-8z') + S('b', 'M98 12h46a8 8 0 0 1 8 8v22a8 8 0 0 1-8 8h-6v12l-14-12H98a8 8 0 0 1-8-8V20a8 8 0 0 1 8-8z') + L('y', 'M20 37h36M34 47h22', 3) + L('b', 'M102 26h38M118 37h22', 3),
+    diaspora: S('b', E(70, 62, 42)) + S('g', 'M46 32c14-8 26 2 22 12s-18 6-20 16-14 4-18-4 4-18 16-24z') + S('g', 'M78 58c12-8 28-2 30 8s-12 28-22 26-4-12-10-18-6-12 2-16z') + `<path d="M34 90C54 110 120 92 132 42" fill="none" stroke="#bb7238" stroke-width="3" stroke-dasharray="7 7"/>` + S('w', 'M116 34l32-19-11 36-8-12z') + S('r', heart(70, 56, .8)),
+    nationalism: L('n', 'M36 12v94', 6) + S('y', 'M38 16c22-12 34 10 58 0v36c-24 10-36-12-58 0z') + S('w', 'M38 28c22-12 34 10 58 0v12c-24 10-36-12-58 0z') + man(62, 94, 'g') + man(90, 94, 'b') + man(118, 94, 'k') + man(142, 95, 'p', .85),
+    minorities: L('n', 'M54 78l14 12M106 78l-14 12M58 52l10-7M102 52l-10-7', 3) + man(44, 66, 'y', 1.2) + man(80, 44, 'b', 1.2) + man(116, 66, 'k', 1.2) + man(80, 98, 'g', 1.2),
+    rights: S('k', shield) + S('w', 'M80 19l34 11v27c0 21-15 34-34 43-19-9-34-22-34-43V30z') + S('r', heart(80, 60, 1.15)) + L('y', 'M16 32l10 5M12 56h11M144 32l-10 5M148 56h-11', 3.4),
+    principles: S('t', 'M28 58h104v46a6 6 0 0 1-6 6H34a6 6 0 0 1-6-6z') + S('w', R(60, 10, 40, 42)) + S('t', R(20, 46, 120, 13)) + L('g', 'M69 28l8 9 15-18', 4) + L('r', 'M62 84l12 12 24-25', 4),
+    economy: L('n', 'M80 26v74M30 38l100-14', 6.5) + S('n', R(56, 100, 48, 9)) + L('w', 'M31 38L12 76M31 38l19 38M129 24l-19 38M129 24l19 38', 2) + S('r', heart(31, 62, .65)) + S('g', 'M8 76a23 14 0 0 0 46 0z') + [58, 50, 42].map(y => S('y', E(129, y, 13, 5))).join('') + S('b', 'M106 62a23 14 0 0 0 46 0z'),
+    constitution: S('y', R(26, 84, 48, 22)) + S('g', R(78, 84, 48, 22)) + S('k', R(40, 60, 48, 22)) + S('b', R(92, 60, 34, 22)) + `<path d="${R(52, 36, 46, 22)}" fill="none" stroke="#7f63ab" stroke-width="2.4" stroke-dasharray="6 5"/>` + `<g transform="translate(108 6) rotate(12)">${S('w', R(0, 0, 36, 44))}${L('p', 'M8 12h20M8 20h20M15 28h13')}</g>`,
+    knesset: L('w', 'M80 36V8', 3) + S('w', R(82, 8, 30, 20)) + L('b', 'M83 12h28M83 24h28', 2.6) + L('b', 'M97 14l3.4 6h-6.8zM97 22l3.4-6h-6.8z', 1.3) + [22, 40, 58, 76, 94, 112, 130].map(x => S('w', R(x, 48, 10, 45))).join('') + S('n', R(14, 36, 134, 13)) + S('y', R(8, 93, 146, 13)),
+    government: man(80, 42, 'y', 1.2) + man(42, 50, 'b', 1.05) + man(118, 50, 'g', 1.05) + S('y', E(80, 76, 54, 20)) + S('w', R(60, 70, 15, 9)) + S('w', R(86, 70, 15, 9)) + man(40, 104, 'k', 1) + man(80, 108, 'p', 1) + man(120, 104, 'o', 1),
+    judiciary: L('n', 'M80 16v84M34 30h92', 6.5) + S('y', E(80, 16, 7)) + L('w', 'M34 30L16 68M34 30l18 38M126 30l-18 38M126 30l18 38', 2) + S('b', 'M10 68a24 15 0 0 0 48 0z') + S('p', 'M102 68a24 15 0 0 0 48 0z') + S('n', R(52, 100, 56, 10)),
+    boundaries: S('y', shield) + S('w', 'M80 19l34 11v26c0 22-15 36-34 45-19-9-34-23-34-45V30z') + L('r', 'M69 56v-9a11 11 0 0 1 22 0v9', 7) + S('r', R(61, 55, 38, 28)) + S('w', 'M80 62a4.5 4.5 0 0 1 2.5 8v7h-5v-7a4.5 4.5 0 0 1 2.5-8z')
+  };
+  /* לכל ציור מזהים משלו, כדי שכמה עותקים באותו עמוד לא יתנגשו */
+  let artId = 0;
+  const draw = body => {
+    const id = 'pc' + (++artId) + '-', used = [...new Set([...body.matchAll(/url\(#~(\w)\)/g)].map(m => m[1]))];
+    const hatch = used.map((c, i) => `<pattern id="${id}${c}" width="4.6" height="4.6" patternUnits="userSpaceOnUse" patternTransform="rotate(${-52 + i * 7})"><path d="M-1 2.3h7" stroke="${PENCIL[c][1]}" stroke-width="1.7" opacity=".38"/></pattern>`).join('');
+    return `<svg viewBox="0 0 160 120" aria-hidden="true"><defs>${hatch}<filter id="${id}f" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="2" seed="${artId % 15 + 2}" result="w"/><feDisplacementMap in="SourceGraphic" in2="w" scale="4.5" xChannelSelector="R" yChannelSelector="G" result="d"/><feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="2" seed="4" result="g"/><feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -3 0 0 0 2.4" result="m"/><feComposite in="d" in2="m" operator="in"/></filter></defs><g filter="url(#${id}f)">${body.replace(/#~/g, '#' + id)}</g></svg>`;
+  };
+  window.ART = {};
+  Object.keys(DRAW).forEach(k => Object.defineProperty(window.ART, k, { enumerable: true, get: () => draw(DRAW[k]) }));
 
   /* ---------- עזרים ---------- */
   const fig = (title, inner, note, cls = '') => `<figure class="fig ${cls}"><figcaption>${title}</figcaption>${inner}${note ? `<p class="note">${note}</p>` : ''}</figure>`;
@@ -46,7 +66,7 @@
 
   /* ---------- מפות החלוקה ושביתת הנשק ---------- */
   function map(after) {
-    const P = window.MAP_PATHS, jew = '#5aa9f0', arab = '#f4a64a', intl = '#c07be8', jordan = '#f4a64a', egypt = '#e7cf6b';
+    const P = window.MAP_PATHS, jew = '#a5cdf2', arab = '#f8cd9b', intl = '#dcbcf0', jordan = '#f8cd9b', egypt = '#f1e3a6';
     const shape = (id, fill) => `<path d="${P['p' + id]}" fill="${fill}"/>`;
     const land = after
       ? [8, 12, 18, 10, 14, 20, 30, 26].map(i => shape(i, jew)).join('') + shape(22, jordan) + shape(24, jordan) + shape(28, egypt)
@@ -58,13 +78,13 @@
   const key = (c, t) => `<li><span style="background:${c}"></span>${t}</li>`;
   F.maps = () => fig('מה תוכנן ומה קרה: 1947 לעומת 1949', `
     <div class="maps">
-      <div><h4>תוכנית החלוקה, נובמבר 1947</h4>${map(false)}<ul class="key">${key('#5aa9f0', 'המדינה היהודית, כ-55% מהשטח')}${key('#f4a64a', 'המדינה הערבית')}${key('#c07be8', 'ירושלים ובית לחם: שלטון בינלאומי')}</ul></div>
-      <div><h4>קווי שביתת הנשק, 1949</h4>${map(true)}<ul class="key">${key('#5aa9f0', 'מדינת ישראל, כ-78% מהשטח')}${key('#f4a64a', 'יהודה ושומרון ומזרח ירושלים: ירדן')}${key('#e7cf6b', 'רצועת עזה: מצרים')}</ul></div>
+      <div><h4>תוכנית החלוקה, נובמבר 1947</h4>${map(false)}<ul class="key">${key('#a5cdf2', 'המדינה היהודית, כ-55% מהשטח')}${key('#f8cd9b', 'המדינה הערבית')}${key('#dcbcf0', 'ירושלים ובית לחם: שלטון בינלאומי')}</ul></div>
+      <div><h4>קווי שביתת הנשק, 1949</h4>${map(true)}<ul class="key">${key('#a5cdf2', 'מדינת ישראל, כ-78% מהשטח')}${key('#f8cd9b', 'יהודה ושומרון ומזרח ירושלים: ירדן')}${key('#f1e3a6', 'רצועת עזה: מצרים')}</ul></div>
     </div>`, 'המפות סכמטיות. הקווים הדקים בתוך השטח במפה של 1949 הם גבולות תוכנית החלוקה, לשם השוואה. צורות השטחים: AnonMoos, ויקישיתוף, נחלת הכלל. הצבעים והכיתובים נוספו כאן.');
 
   F.vote = () => {
     const cols = (n, c) => `<span style="flex:${n};background:${c}">${n}</span>`;
-    return fig('ההצבעה בעצרת האו"ם, 29 בנובמבר 1947', `<div class="vote" role="img" aria-label="33 בעד, 13 נגד, 10 נמנעו">${cols(33, '#17753b')}${cols(13, '#b51d1d')}${cols(10, '#66708f')}</div>
+    return fig('ההצבעה בעצרת האו"ם, 29 בנובמבר 1947', `<div class="vote" role="img" aria-label="33 בעד, 13 נגד, 10 נמנעו">${cols(33, '#b5dcb8')}${cols(13, '#f3b9b9')}${cols(10, '#d3d6e4')}</div>
     <div class="cards">
       <div class="card"><h4>33 בעד</h4><p>ובהן ארצות הברית, ברית המועצות וצרפת. ברית המועצות וארצות הברית הצביעו יחד אף שכבר החלה ביניהן המלחמה הקרה.</p></div>
       <div class="card"><h4>13 נגד</h4><p>מדינות ערב, מדינות מוסלמיות נוספות, ולצידן הודו, יוון וקובה.</p></div>
@@ -139,7 +159,7 @@
   F.nations = () => {
     const box = (c, t, d) => `<div class="card"><svg viewBox="0 0 120 70" aria-hidden="true"><rect x="3" y="3" width="114" height="64" rx="14" fill="#fff" stroke="#1a2150" stroke-width="3"/>${c}</svg><h4>${t}</h4><p>${d}</p></div>`;
     const dots = (a) => a.map(([x, y, f]) => `<circle cx="${x}" cy="${y}" r="8" fill="${f}"/>`).join('');
-    const r = '#e8365d', b = '#2c6bdc', g = '#19a05a', y = '#f0a51f';
+    const r = '#ef97a9', b = '#7fa8e0', g = '#7fc39c', y = '#f3c777';
     return fig('עם כמה לאומים המדינה מזוהה?', `<div class="cards four">
       ${box(dots([[22, 22, b], [44, 22, b], [66, 22, b], [88, 22, b], [33, 46, b], [55, 46, b], [77, 46, y], [99, 46, g]]), 'אחד: אתנית-תרבותית', 'סמלי המדינה מבטאים את תרבות קבוצת הרוב. יש גם מיעוטים שווי זכויות.')}
       ${box('<path d="M60 6v58" stroke="#1a2150" stroke-width="2" stroke-dasharray="5 4"/>' + dots([[20, 22, b], [42, 22, b], [20, 46, b], [42, 46, b], [78, 22, r], [100, 22, r], [78, 46, r], [100, 46, r]]), 'שניים: דו-לאומית', 'סמלים, שפות ומוסדות של שני הלאומים.')}
@@ -151,7 +171,7 @@
   F['spectrum-national'] = () => fig('רצף העמדות בהיבט הלאומי', `<ol class="spectrum"><li style="--k:#1f4fae"><b>מדינת לאום יהודית אתנית</b>של העם היהודי בלבד, גם במחיר פגיעה בשוויון</li><li style="--k:#6730cf"><b>מדינת לאום יהודית של כל אזרחיה</b>יהודית ודמוקרטית, עם שוויון לכל האזרחים. העמדה השלטת</li><li style="--k:#0f6f67"><b>מדינת לאום פוליטית</b>של כל אזרחיה בלבד, בלי זהות יהודית</li></ol><p class="ends"><span>זהות יהודית בלי שוויון מלא</span><span>שוויון מלא בלי זהות יהודית</span></p>`);
 
   /* ---------- סוגי מדינות לאום: דגל, מפה ותושבים ---------- */
-  const NB = '#2c6bdc', NR = '#e8365d', NG = '#19a05a', NY = '#f0a51f', NP = '#7c3aed';
+  const NB = '#7fa8e0', NR = '#ef97a9', NG = '#7fc39c', NY = '#f3c777', NP = '#a98ae0';
   const person = (x, y, c) => `<g fill="${c}"><circle cx="${x}" cy="${y - 13}" r="7"/><path d="M${x - 10} ${y + 9}q0-15 10-15t10 15z"/></g>`;
   const statePic = (label, flag, bg, people, extra) => {
     const xs = [168, 200, 232, 264, 296, 328], ys = [76, 118, 160];
@@ -179,20 +199,52 @@
     [[NP, 'הלאום האזרחי: כל האזרחים'], [NB, 'מוצאים שונים']], 'השייכות נקבעת לפי האזרחות, לא לפי המוצא. הסמלים משותפים לכולם. כמו בארצות הברית.');
   F.separation = () => fig('שלוש רשויות שמאזנות ובולמות זו את זו', `<svg viewBox="0 0 640 380" class="chart" role="img" aria-label="תרשים: הכנסת, הממשלה ובתי המשפט וקשרי הפיקוח ביניהן"><defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0l10 5-10 5z" fill="#4d5279"/></marker></defs>
     <g stroke="#4d5279" stroke-width="3" marker-end="url(#ar)" marker-start="url(#ar)"><path d="M262 118L168 238" marker-start="url(#ar)" marker-end="url(#ar)"/><path d="M378 118l94 120" marker-start="url(#ar)" marker-end="url(#ar)"/><path d="M232 294h176" marker-start="url(#ar)" marker-end="url(#ar)"/></g>
-    <g text-anchor="middle" font-weight="700" fill="#fff" font-size="21"><rect x="220" y="24" width="200" height="88" rx="18" fill="#047050"/><text x="320" y="62">הכנסת</text><text x="320" y="90" font-size="16" font-weight="400">מחוקקת</text><rect x="412" y="246" width="200" height="88" rx="18" fill="#bb1740"/><text x="512" y="284">הממשלה</text><text x="512" y="312" font-size="16" font-weight="400">מבצעת</text><rect x="28" y="246" width="200" height="88" rx="18" fill="#3b36b0"/><text x="128" y="284">בתי המשפט</text><text x="128" y="312" font-size="16" font-weight="400">שופטת</text></g>
+    <g text-anchor="middle" font-weight="700" fill="#2a2f5b" font-size="21"><rect x="220" y="24" width="200" height="88" rx="18" fill="#c3e8d8" stroke="#5aa98a" stroke-width="2"/><text x="320" y="62">הכנסת</text><text x="320" y="90" font-size="16" font-weight="400">מחוקקת</text><rect x="412" y="246" width="200" height="88" rx="18" fill="#f8cdd6" stroke="#c9728a" stroke-width="2"/><text x="512" y="284">הממשלה</text><text x="512" y="312" font-size="16" font-weight="400">מבצעת</text><rect x="28" y="246" width="200" height="88" rx="18" fill="#d5d3f3" stroke="#8a86cc" stroke-width="2"/><text x="128" y="284">בתי המשפט</text><text x="128" y="312" font-size="16" font-weight="400">שופטת</text></g>
     <g font-size="16" fill="#1a2150" text-anchor="middle"><text x="524" y="156">אי-אמון, ועדות, תקציב</text><text x="524" y="178">הממשלה יוזמת חוקים</text><text x="116" y="156">ביקורת שיפוטית</text><text x="116" y="178">הכנסת משנה חוקים</text><text x="320" y="268">צווי בג"ץ</text><text x="320" y="326">אכיפת פסקי הדין</text></g></svg>`);
   F.hemicycle = () => {
     let s = ''; const rows = [[90, 15], [112, 18], [134, 22], [156, 26], [178, 30]], pts = [];
     rows.forEach(([r, n]) => { for (let i = 0; i < n; i++) { const a = Math.PI * i / (n - 1); pts.push([a, 200 - r * Math.cos(a), 196 - r * Math.sin(a)]); } });
     for (let i = 0; i < 9; i++) { const a = Math.PI * i / 8; pts.push([a, 200 - 68 * Math.cos(a), 196 - 68 * Math.sin(a)]); }
-    pts.sort((a, b) => b[0] - a[0]).forEach((p, i) => { s += `<circle cx="${p[1].toFixed(1)}" cy="${p[2].toFixed(1)}" r="7.4" fill="${i < 61 ? '#047050' : '#e08a2c'}"/>`; });
-    return fig('120 חברי כנסת: דוגמה לקואליציה צרה של 61', `<svg viewBox="0 0 400 215" class="chart small" role="img" aria-label="61 חברי קואליציה ו-59 חברי אופוזיציה">${s}<text x="200" y="192" text-anchor="middle" font-size="30" font-weight="700" fill="#1a2150">120</text></svg><ul class="key row">${key('#047050', 'קואליציה: 61')}${key('#e08a2c', 'אופוזיציה: 59')}</ul>`);
+    pts.sort((a, b) => b[0] - a[0]).forEach((p, i) => { s += `<circle cx="${p[1].toFixed(1)}" cy="${p[2].toFixed(1)}" r="7.4" fill="${i < 61 ? '#5aa98a' : '#f0b27a'}"/>`; });
+    return fig('120 חברי כנסת: דוגמה לקואליציה צרה של 61', `<svg viewBox="0 0 400 215" class="chart small" role="img" aria-label="61 חברי קואליציה ו-59 חברי אופוזיציה">${s}<text x="200" y="192" text-anchor="middle" font-size="30" font-weight="700" fill="#1a2150">120</text></svg><ul class="key row">${key('#5aa98a', 'קואליציה: 61')}${key('#f0b27a', 'אופוזיציה: 59')}</ul>`);
   };
+  /* ---------- הכנסת: ארבע רשימות דמיוניות, אותם צבעים בכל האיורים ---------- */
+  const LISTS = [['רשימה א', 40, 48, '#4f7fc4'], ['רשימה ב', 25, 30, '#bd5a86'], ['רשימה ג', 20, 24, '#4b8e64'], ['רשימה ד', 15, 18, '#a97630']];
+  const plenum = () => {
+    const pts = [];
+    [[68, 9], [90, 15], [112, 18], [134, 22], [156, 26], [178, 30]].forEach(([r, n]) => { for (let i = 0; i < n; i++) { const a = Math.PI * i / (n - 1); pts.push([a, 200 - r * Math.cos(a), 196 - r * Math.sin(a)]); } });
+    const cols = LISTS.flatMap(l => Array(l[2]).fill(l[3]));
+    return pts.sort((a, b) => b[0] - a[0]).map((p, i) => `<circle cx="${p[1].toFixed(1)}" cy="${p[2].toFixed(1)}" r="7.4" fill="${cols[i]}"/>`).join('');
+  };
+  F.seats = () => fig('מקולות למושבים: דוגמה עם ארבע רשימות', `<div class="seats"><table><thead><tr><th>הרשימה</th><th>חלקה בקולות</th><th>מושבים</th></tr></thead><tbody>${LISTS.map(l => `<tr style="--k:${l[3]}"><th>${l[0]}</th><td><span class="share"><i style="inline-size:${l[1] * 1.6}%"></i>${l[1]}%</span></td><td><b>${l[2]}</b></td></tr>`).join('')}</tbody></table>
+    <svg viewBox="0 0 400 215" role="img" aria-label="120 מושבי הכנסת, צבועים לפי ארבע הרשימות: 48, 30, 24 ו-18">${plenum()}<text x="200" y="192" text-anchor="middle" font-size="30" font-weight="700" fill="#1a2150">120</text></svg></div>`, 'כל עיגול הוא מושב אחד. 40% מהקולות הם 40% מ-120, כלומר 48 מושבים. הנתונים דמיוניים, ומניחים שכל הרשימות עברו את אחוז החסימה. במציאות התוצאה מעוגלת.');
+  F.cabinet = () => fig('הממשלה: ראש הממשלה והשרים', `<div class="cabinet"><b class="pm">ראש הממשלה</b><ul>${['שר הביטחון', 'שרת החינוך', 'שר האוצר', 'שרת הבריאות', 'שר המשפטים', 'שרת התחבורה'].map(s => `<li>${s}</li>`).join('')}</ul></div>`, 'אלה רק דוגמאות. מספר השרים משתנה מממשלה לממשלה.');
+  F.lawpath = () => {
+    const step = (t, d, c) => `<li class="${c || ''}"><b>${t}</b>${d}</li>`;
+    return fig('מסלול החוק: שתי התחלות, המשך אחד', `<div class="lawpath"><div class="lanes">
+      <div class="lane priv"><h4>הצעה פרטית</h4><ol>${step('חבר כנסת יוזם', 'לבד או עם חברי כנסת נוספים')}${step('יושב ראש הכנסת וסגניו בודקים', 'ההצעה אינה גזענית ואינה שוללת את קיומה של ישראל כמדינת העם היהודי')}${step('קריאה טרומית', 'הצבעה במליאה, רק במסלול הזה', 'lp-vote')}${step('הכנה בוועדה', 'לקראת הקריאה הראשונה')}</ol></div>
+      <div class="lane gov"><h4>הצעה ממשלתית</h4><ol>${step('שר יוזם', 'בשם הממשלה')}${step('תזכיר חוק', 'הטיוטה מתפרסמת להערות הציבור')}${step('ועדת השרים לענייני חקיקה', 'מאשרת בשם הממשלה')}${step('אין קריאה טרומית', 'ההצעה עוברת ישר לקריאה הראשונה', 'lp-skip')}</ol></div></div>
+      <p class="join">מכאן המסלול זהה לשתי ההצעות</p>
+      <ol class="shared">${step('קריאה ראשונה', 'הצבעה במליאה', 'lp-vote')}${step('דיון בוועדה', 'בדיקה לעומק ותיקון הנוסח')}${step('קריאה שנייה', 'הצבעה על כל סעיף', 'lp-vote')}${step('קריאה שלישית', 'הצבעה על החוק כולו', 'lp-vote')}${step('חתימות ופרסום ברשומות', 'ההצעה היא עכשיו חוק', 'end')}</ol></div>`, 'מסגרת עבה מסמנת הצבעה במליאה. בכל הצבעה, אם אין רוב, ההצעה נעצרת.');
+  };
+  const seat = (x, y, c, r) => `<circle cx="${x}" cy="${y}" r="${r || 11}" fill="${c}"/>`;
+  F.committee = () => {
+    const C = '#5aa98a', O = '#f0b27a', G = '#a48bd0';
+    const top = [C, C, C, C, O, O, O], s = top.map((c, i) => seat(110 + i * 40, 62, c)).join('');
+    const guests = ['משרד', 'מומחית', 'ארגון', 'אזרח'].map((t, i) => `${seat(95 + i * 90, 186, G)}<text x="${95 + i * 90}" y="216" text-anchor="middle" font-size="18" fill="#1a2150">${t}</text>`).join('');
+    return fig('מי יושב סביב שולחן הוועדה?', `<svg viewBox="0 0 460 232" class="chart" role="img" aria-label="שולחן ועדה: חברי כנסת מהקואליציה ומהאופוזיציה, יושב ראש, יועצת משפטית ומוזמנים"><rect x="112" y="86" width="236" height="76" rx="26" fill="#cdeedd" stroke="${C}" stroke-width="2"/><text x="230" y="130" text-anchor="middle" font-size="20" font-weight="700" fill="#1a2150">הצעת החוק</text>${s}<text x="230" y="36" text-anchor="middle" font-size="18" font-weight="700" fill="#1a2150">חברי הוועדה: רק הם מצביעים</text>${seat(406, 124, C, 15)}<text x="406" y="160" text-anchor="middle" font-size="18" font-weight="700" fill="#1a2150">יושב ראש</text>${seat(52, 124, '#4d5279', 13)}<text x="52" y="160" text-anchor="middle" font-size="18" fill="#1a2150">ייעוץ משפטי</text>${guests}</svg><ul class="key row">${key(C, 'קואליציה')}${key(O, 'אופוזיציה')}${key(G, 'מוזמנים: מדברים, לא מצביעים')}</ul>`);
+  };
+  F.knessetwork = () => {
+    const com = [6, 4, 3, 2].flatMap((n, i) => Array(n).fill(LISTS[i][3]));
+    const small = com.map((c, i) => { const a = Math.PI * (i + .5) / 15; return seat((200 + 105 * Math.cos(a)).toFixed(1), (170 - 105 * Math.sin(a)).toFixed(1), c, 9.5); }).join('');
+    return fig('סיעות, מליאה וועדה', `<div class="cards resp"><div class="card"><svg viewBox="0 0 400 215" role="img" aria-label="המליאה: 120 חברי כנסת בארבע סיעות">${plenum()}<text x="200" y="192" text-anchor="middle" font-size="28" font-weight="700" fill="#1a2150">120</text></svg><h4>מליאה: כל חברי הכנסת</h4><p>דיון כללי והצבעות.</p></div><div class="card"><svg viewBox="0 0 400 215" role="img" aria-label="ועדה: 15 חברי כנסת מאותן ארבע סיעות"><rect x="140" y="112" width="120" height="62" rx="18" fill="#cdeedd"/><text x="200" y="151" text-anchor="middle" font-size="24" font-weight="700" fill="#1a2150">15</text>${small}</svg><h4>ועדה: קבוצה קטנה</h4><p>בדיקה לעומק של נושא אחד.</p></div></div><ul class="key row">${LISTS.map((l, i) => key(l[3], 'סיעה ' + 'אבגד'[i])).join('')}</ul>`, 'כל צבע הוא סיעה. גם בוועדה הסיעות מיוצגות בערך לפי גודלן. גודל הוועדה כאן הוא דוגמה.');
+  };
+  F.noconfidence = () => fig('האם הממשלה תוחלף?', `<ol class="decide"><li><b>יש 61 חברי כנסת נגד הממשלה?</b><span class="no">לא: הממשלה ממשיכה</span></li><li><b>אותם 61 מסכימים על ממשלה חלופית?</b><span class="no">לא: הממשלה ממשיכה</span></li><li class="yes"><b>כן לשתי השאלות</b><span>הממשלה החלופית נכנסת לתפקיד, בלי בחירות</span></li></ol>`);
   F.responsibility = () => {
-    const red = '#bb1740', ink = '#1a2150';
-    const mini = (x, y, c, t) => `<g><circle cx="${x}" cy="${y}" r="22" fill="${c}"/><text x="${x}" y="${y + 6}" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">${t}</text></g>`;
-    const arr = '<defs><marker id="ra" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0l10 5-10 5z" fill="#bb1740"/></marker></defs>';
-    const side = `<svg viewBox="0 0 300 170" role="img" aria-label="שר אחד ולידו ארבעה שרים, וחצים לשני הצדדים">${arr}<rect x="10" y="44" width="280" height="64" rx="32" fill="#ffe3ea"/><text x="150" y="30" text-anchor="middle" font-size="15" fill="${ink}" font-weight="700">שולחן הממשלה</text>${mini(40, 76, '#e7a3b4', 'שר')}${mini(95, 76, '#e7a3b4', 'שר')}${mini(150, 76, red, 'השר')}${mini(205, 76, '#e7a3b4', 'שר')}${mini(260, 76, '#e7a3b4', 'שר')}<g stroke="${red}" stroke-width="4" fill="none" marker-end="url(#ra)"><path d="M150 100v22H50"/><path d="M150 122H250"/></g><text x="150" y="156" text-anchor="middle" font-size="15" fill="${ink}">אחראי להחלטות של כל הממשלה</text></svg>`;
+    const red = '#ad4a63', ink = '#1a2150';
+    const mini = (x, y, c, t) => `<g><circle cx="${x}" cy="${y}" r="22" fill="${c}"/><text x="${x}" y="${y + 6}" text-anchor="middle" font-size="15" font-weight="700" fill="${c === red ? '#fff' : ink}">${t}</text></g>`;
+    const arr = '<defs><marker id="ra" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0l10 5-10 5z" fill="#ad4a63"/></marker></defs>';
+    const side = `<svg viewBox="0 0 300 170" role="img" aria-label="שר אחד ולידו ארבעה שרים, וחצים לשני הצדדים">${arr}<rect x="10" y="44" width="280" height="64" rx="32" fill="#ffe3ea"/><text x="150" y="30" text-anchor="middle" font-size="15" fill="${ink}" font-weight="700">שולחן הממשלה</text>${mini(40, 76, '#f3c6d0', 'שר')}${mini(95, 76, '#f3c6d0', 'שר')}${mini(150, 76, red, 'השר')}${mini(205, 76, '#f3c6d0', 'שר')}${mini(260, 76, '#f3c6d0', 'שר')}<g stroke="${red}" stroke-width="4" fill="none" marker-end="url(#ra)"><path d="M150 100v22H50"/><path d="M150 122H250"/></g><text x="150" y="156" text-anchor="middle" font-size="15" fill="${ink}">אחראי להחלטות של כל הממשלה</text></svg>`;
     const down = `<svg viewBox="0 0 300 170" role="img" aria-label="שר למעלה, ומתחתיו המשרד ויחידות המשרד, עם חצים כלפי מטה">${arr}${mini(150, 26, red, 'השר')}<g stroke="${red}" stroke-width="4" fill="none" marker-end="url(#ra)"><path d="M150 50v14"/><path d="M150 96v10H60v8M150 106v8M150 106h90v8"/></g><rect x="90" y="66" width="120" height="30" rx="10" fill="#ffe3ea" stroke="${red}" stroke-width="2"/><text x="150" y="87" text-anchor="middle" font-size="15" font-weight="700" fill="${ink}">המשרד שלו</text><g fill="#fff" stroke="${red}" stroke-width="2"><rect x="22" y="118" width="76" height="28" rx="8"/><rect x="112" y="118" width="76" height="28" rx="8"/><rect x="202" y="118" width="76" height="28" rx="8"/></g><g font-size="13" text-anchor="middle" fill="${ink}"><text x="60" y="137">יחידה</text><text x="150" y="137">עובדים</text><text x="240" y="137">גופים כפופים</text></g><text x="150" y="166" text-anchor="middle" font-size="15" fill="${ink}">אחראי לכל מה שקורה מתחתיו</text></svg>`;
     return fig('לאיזה כיוון פונה האחריות?', `<div class="cards resp"><div class="card">${side}<h4>אחריות ממשלתית משותפת: לצדדים</h4><p>השר אחראי, יחד עם כל השרים, לכל החלטה של הממשלה.</p></div><div class="card">${down}<h4>אחריות מיניסטריאלית (פרלמנטרית): למטה</h4><p>השר אחראי לכל מה שקורה במשרד שבראשו הוא עומד.</p></div></div>`);
   };
