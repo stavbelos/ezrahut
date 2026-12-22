@@ -81,6 +81,40 @@
     d.querySelector('.exam-body').append(f);
   }, true);
 
+  /* ---------- המגירות שבצד: אפשרויות התשובה לכל סוג שאלה ---------- */
+  function drawers(u) {
+    const list = (window.DRAWERS || {})[u.id] || [];
+    if (!list.length) return '';
+    return `<button type="button" class="box-tab" aria-expanded="false" aria-controls="box"><span aria-hidden="true"></span>מגירות</button>
+      <aside class="box" id="box" tabindex="-1" aria-labelledby="box-title">
+        <div class="box-top"><h2 id="box-title">מגירות</h2><button type="button" class="box-close" aria-label="סגירת המגירות">×</button></div>
+        <p>פותחים מגירה ורואים מה אפשר לענות.</p>
+        ${list.map(([name, ask, sub, items, kind]) => `<details class="dr${kind ? ' k-' + kind : ''}"><summary><span>${esc(name)}</span><small aria-label="${items.length} אפשרויות">${items.length}</small></summary>
+          <div class="dr-in"><p>"${esc(ask)}"</p><ul>${items.map(x => { const [a, b] = x.split(' :: '); return `<li><b>${esc(a)}</b>${b ? ` <small>${esc(b)}</small>` : ''}</li>`; }).join('')}</ul><a href="#/${u.id}/${sub}" data-go="${sub}">להסבר המלא</a></div></details>`).join('')}
+      </aside>`;
+  }
+  const openBox = on => {
+    const box = main.querySelector('.box'), tab = main.querySelector('.box-tab');
+    if (!box || box.classList.contains('open') === on) return;
+    box.classList.toggle('open', on);
+    tab.setAttribute('aria-expanded', on);
+    (on ? box : tab).focus({ preventScroll: true });
+  };
+  main.addEventListener('click', e => {
+    if (e.target.closest('.box-tab')) return openBox(true);
+    if (e.target.closest('.box-close')) return openBox(false);
+    const go = e.target.closest('[data-go]'), sum = e.target.closest('.dr > summary');
+    if (go) {
+      const same = location.hash === go.getAttribute('href');
+      openBox(false);
+      if (same) { e.preventDefault(); goTo(go.dataset.go); }
+    }
+    /* מגירה אחת פתוחה בכל פעם */
+    if (sum) main.querySelectorAll('.dr[open]').forEach(d => { if (d !== sum.parentNode) d.open = false; });
+    if (!e.target.closest('.box')) openBox(false);
+  });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') openBox(false); });
+
   function unit(u, sub) {
     const i = UNITS.indexOf(u), prev = UNITS[i - 1], next = UNITS[i + 1];
     document.title = u.title + ' | אזרחות לבגרות';
@@ -117,6 +151,7 @@
               ${next ? `<a class="next" href="#/${next.id}"><small>היחידה הבאה</small>${esc(next.title)}</a>` : ''}
             </nav>
           </article>
+          ${drawers(u)}
         </div>
       </div>`;
 
@@ -197,7 +232,7 @@
 
   /* ---------- הדפסה ---------- */
   let opened = [];
-  addEventListener('beforeprint', () => { opened = [...document.querySelectorAll('.terms details:not([open])')]; opened.forEach(d => d.open = true); });
+  addEventListener('beforeprint', () => { opened = [...document.querySelectorAll('.terms details:not([open]), .dr:not([open])')]; opened.forEach(d => d.open = true); });
   addEventListener('afterprint', () => { opened.forEach(d => d.open = false); opened = []; });
   document.addEventListener('click', e => {
     if (e.target.closest('[data-print]')) window.print();
