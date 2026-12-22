@@ -28,6 +28,21 @@ main:focus, h2:focus, .scroll-text section:focus { outline: none; }
 .top { position: sticky; inset-block-start: 0; z-index: 20; display: flex; align-items: center; gap: 20px; padding: 10px clamp(16px, 4vw, 48px); background: var(--paper); border-block-end: 5px solid var(--sun); }
 .brand { display: flex; align-items: center; gap: 10px; font: 600 1.35rem/1 var(--head); color: var(--ink); text-decoration: none; white-space: nowrap; }
 .glossary-link { font-weight: 600; white-space: nowrap; }
+#units-nav a { --c: var(--violet); --hi: #ddd2f1; color: var(--ink); text-decoration: none; line-height: 1.2; border-radius: 99px; }
+#units-nav a:hover { background: color-mix(in srgb, var(--hi) 60%, #fff); }
+#units-nav a[aria-current] { background: var(--b1, #ddd2f1); font-weight: 700; }
+.menu-btn { display: none; border: 0; border-radius: 99px; background: #ddd2f1; font-weight: 700; padding: 6px 16px; white-space: nowrap; }
+@media (min-width: 1040px) {
+  .top { flex-wrap: wrap; row-gap: 6px; padding-block-end: 6px; }
+  #units-nav { flex-basis: 100%; order: 9; display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 0; margin-inline: calc(12px - clamp(16px, 4vw, 48px)); font-size: clamp(12.5px, 1.17vw, 19px); font-weight: 600; }
+  #units-nav a { padding: 5px .5vw; white-space: nowrap; }
+}
+@media (max-width: 1039.98px) {
+  .menu-btn { display: block; }
+  #units-nav { display: none; position: absolute; inset-inline: 0; inset-block-start: 100%; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 6px; padding: 14px 16px; background: var(--paper); border-block-end: 5px solid var(--sun); box-shadow: 0 18px 30px #2a2f5b33; max-block-size: calc(100vh - 130px); overflow-y: auto; }
+  #units-nav.open { display: grid; }
+  #units-nav a { padding: 10px 14px; border-radius: 10px; background: color-mix(in srgb, var(--hi) 38%, #fff); font-weight: 600; }
+}
 .print-btn { border: 0; border-radius: 99px; background: #ddd2f1; color: var(--ink); font-weight: 700; padding: 6px 20px; white-space: nowrap; }
 .print-btn:hover { background: #cdbee8; }
 #search { position: relative; flex: 1; max-inline-size: 460px; margin-inline-start: auto; }
@@ -86,7 +101,7 @@ body.home::before { background-size: 560px 288px; opacity: .55; }
 
 /* יחידה: תוכן העניינים והסיכום */
 .cols { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 28px; max-inline-size: 1180px; margin: 28px auto 64px; inline-size: calc(100% - 32px); align-items: start; }
-.toc { position: sticky; inset-block-start: 92px; max-block-size: calc(100vh - 110px); overflow-y: auto; background: var(--paper); border-radius: 18px; padding: 14px 10px; }
+.toc { position: sticky; inset-block-start: calc(var(--top, 69px) + 16px); max-block-size: calc(100vh - var(--top, 69px) - 32px); overflow-y: auto; background: var(--paper); border-radius: 18px; padding: 14px 10px; }
 .toc h2 { font-size: 1.15rem; margin: 0 14px 8px; }
 .toc ol { list-style: none; margin: 0; padding: 0; }
 .toc a { display: block; padding: 7px 14px; color: var(--ink); text-decoration: none; border-radius: 10px; line-height: 1.35; }
@@ -328,7 +343,7 @@ mark.j { background: #cfe4ff; } mark.d { background: #c9f2cd; }
 .box-tab, .box-close { display: none; }
 @media screen and (min-width: 1040px) {
   .cols:has(.box) { grid-template-columns: clamp(175px, 15vw, 215px) minmax(0, 1fr) clamp(215px, 18vw, 250px); gap: clamp(14px, 1.6vw, 22px); max-inline-size: 1420px; } .box-open { display: none; }
-  .box { position: sticky; inset-block-start: 92px; max-block-size: calc(100vh - 110px); overflow-y: auto; scrollbar-width: thin; }
+  .box { position: sticky; inset-block-start: calc(var(--top, 69px) + 16px); max-block-size: calc(100vh - var(--top, 69px) - 32px); overflow-y: auto; scrollbar-width: thin; }
 }
 @media screen and (max-width: 1039.98px) {
   .box-tab { position: fixed; left: 0; top: 42%; z-index: 15; display: flex; align-items: center; gap: 8px; writing-mode: vertical-rl; padding: 14px 6px; border: 2px solid #fff; border-left: 0; border-radius: 0 12px 12px 0; background: #cdbbe6; font: 600 1.05rem/1 var(--head); box-shadow: 0 3px 10px #2a2f5b40; }
@@ -377,7 +392,7 @@ footer a { color: var(--ink); }
   .top { gap: 10px; flex-wrap: wrap; padding-block: 8px; }
   .top .brand { font-size: 1.15rem; }
   .glossary-link { margin-inline-start: auto; }
-  .top .print-btn { padding: 4px 13px; }
+  .top .print-btn { display: none; } .menu-btn { padding: 4px 13px; }
   #search { order: 3; flex-basis: 100%; max-inline-size: none; }
   .chest { grid-template-columns: 1fr; padding: 16px 14px; gap: 14px; }
   .drawer { min-block-size: 200px; }
@@ -422,3 +437,10 @@ footer a { color: var(--ink); }
   .chest { grid-template-columns: repeat(3, 1fr); box-shadow: none; padding: 12px; gap: 10px; margin-block-start: 12px; } .drawer { min-block-size: 0; break-inside: avoid; } .inside .art { inline-size: 60px; } .topics { font-size: 8.5pt; }
   .glossary div { break-inside: avoid; padding: 6px 14px; }
 }
+
+/* מעמד חוקי היסוד */
+.st ul { list-style: none; margin: 8px 0 0 !important; padding: 0 !important; }
+.summary .st li { display: flex; gap: 10px; align-items: flex-start; margin: 0; padding: 8px 0; border-block-start: 1px solid var(--line); line-height: 1.35; }
+.st li > b { flex: none; inline-size: 44px; text-align: center; border-radius: 99px; background: #e4e6ee; color: #4b4f68; font-size: 1rem; }
+.st li.has > b { background: #cfeedd; color: #14532d; }
+.st li strong { display: block; }
