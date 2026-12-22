@@ -61,6 +61,7 @@
 
   /* ---------- עמוד יחידה ---------- */
   function practice(u) {
+    if (!QUESTIONS[u.id].length) return '';
     return `<section id="s-practice" data-sec="practice" class="practice">
       <h2 tabindex="-1">שאלות מבחינות הבגרות</h2>
       <p>בחרו שאלה, והשאלון המקורי של משרד החינוך ייפתח בעמוד המתאים. אין בו תשובות.</p>
@@ -97,7 +98,7 @@
             <h2>ביחידה הזו</h2>
             <ol>${u.subs.map(s => `<li><a href="#/${u.id}/${s.id}" data-sub="${s.id}">${esc(s.title)}</a></li>`).join('')}
             <li><a href="#/${u.id}/terms" data-sub="terms">מושגים לתרגול</a></li>
-            <li><a href="#/${u.id}/practice" data-sub="practice">שאלות מבחינות הבגרות</a></li></ol>
+            ${QUESTIONS[u.id].length ? `<li><a href="#/${u.id}/practice" data-sub="practice">שאלות מבחינות הבגרות</a></li>` : ''}</ol>
           </nav>
           <article class="summary">
             ${u.subs.map((s, n) => `<section id="s-${s.id}" data-sec="${s.id}"><h2 tabindex="-1"><span class="n" aria-hidden="true">${n + 1}</span>${esc(s.title)}</h2>${render(bodyOf(u, s))}</section>`).join('')}
