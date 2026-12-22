@@ -262,12 +262,23 @@
   const measure = () => document.documentElement.style.setProperty('--top', bar.offsetHeight + 'px');
   new ResizeObserver(measure).observe(bar); measure();
 
+  /* ---------- סרגל היחידות: מעבר מכל עמוד לכל עמוד ---------- */
+  const SHORT = { background: 'הרקע להקמה', declaration: 'המגילה', 'jewish-state': 'מאפיינים יהודיים', visions: 'עמדות', diaspora: 'תפוצות', nationalism: 'לאומיות', minorities: 'מיעוטים', rights: 'זכויות', principles: 'עקרונות', economy: 'כלכלה', globalization: 'גלובליזציה', constitution: 'חוקה', knesset: 'הכנסת', government: 'הממשלה', judiciary: 'הרשות השופטת', boundaries: 'גבולות' };
+  const nav = document.getElementById('units-nav'), menuBtn = document.querySelector('.menu-btn');
+  nav.innerHTML = '<a href="#/" data-unit="">דף הבית</a>' + UNITS.map(u => `<a href="#/${u.id}" data-unit="${u.id}" title="${esc(u.title)}" style="${colors(u)}">${esc(SHORT[u.id] || u.title)}</a>`).join('');
+  const openMenu = on => { nav.classList.toggle('open', on); menuBtn.setAttribute('aria-expanded', on); };
+  menuBtn.onclick = () => openMenu(!nav.classList.contains('open'));
+  document.addEventListener('click', e => { if (!e.target.closest('.menu-btn') && (!e.target.closest('#units-nav') || e.target.closest('#units-nav a'))) openMenu(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && nav.classList.contains('open')) { openMenu(false); menuBtn.focus(); } });
+  const markUnit = id => nav.querySelectorAll('a').forEach(a => a.dataset.unit === id ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+
   /* ---------- ניווט ---------- */
   let current = null;
   const homeBg = homePattern();
   function route() {
     const [id, sub] = location.hash.replace(/^#\/?/, '').split('/').map(decodeURIComponent);
     const u = UNITS.find(x => x.id === id);
+    markUnit(u ? u.id : id || '');
     if (u && current === u.id) { if (sub) goTo(sub); else scrollTo(0, 0); return; }
     current = u ? u.id : null;
     document.body.style.setProperty('--page', u ? `color-mix(in srgb, ${THEME[u.id][3]} 32%, #fff)` : '');
