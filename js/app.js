@@ -37,7 +37,6 @@
       <section class="hero">
         <div>
           <h1>אזרחות לבגרות</h1>
-          <p>כל החומר לבגרות באזרחות, מסודר במגירות. פותחים מגירה, לומדים, ומסמנים שסיימתם.</p>
           <p class="progress"><span class="bar"><span style="inline-size:${n / UNITS.length * 100}%"></span></span>${n ? `סיימתם ${n} מתוך ${UNITS.length} יחידות` : `${UNITS.length} יחידות מחכות לכם`}</p>
         </div>
       </section>
@@ -101,7 +100,7 @@
     (on ? box : tab).focus({ preventScroll: true });
   };
   main.addEventListener('click', e => {
-    if (e.target.closest('.box-tab')) return openBox(true);
+    if (e.target.closest('.box-tab, .box-open')) return openBox(true);
     if (e.target.closest('.box-close')) return openBox(false);
     const go = e.target.closest('[data-go]'), sum = e.target.closest('.dr > summary');
     if (go) {
@@ -125,6 +124,7 @@
           <h1>${esc(u.title)}</h1>
           <p>${esc(u.intro)}</p>
           <button type="button" class="print-btn" data-print>הדפסת היחידה</button>
+          ${(window.DRAWERS || {})[u.id] ? '<button type="button" class="print-btn box-open" aria-controls="box">פתיחת המגירות</button>' : ''}
           <span class="art">${ART[u.id]}</span>
         </header>
         <div class="cols">
