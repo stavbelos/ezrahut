@@ -178,13 +178,14 @@ tbody th { font-weight: 700; }
 .summary .lawpath li::before { content: none; }
 .summary .lawpath li::after { content: '▼'; position: absolute; inset-inline: 0; inset-block-start: 100%; font-size: 14px; line-height: 24px; color: var(--k); }
 .summary .lawpath .shared li:last-child { margin: 0; } .summary .lawpath .shared li:last-child::after { content: none; }
+.lawpath li em { display: inline-block; margin-block-end: 4px; padding: 0 12px; border-radius: 99px; background: color-mix(in srgb, var(--k) 45%, #fff); font-style: normal; font-weight: 700; font-size: .95rem; }
 .lawpath li b { display: block; font-family: var(--head); font-weight: 600; font-size: 1.1rem; }
 .summary .lawpath li.lp-vote { border-width: 5px; }
 .summary .lawpath li.lp-skip { border-style: dashed; }
 .summary .lawpath li.end { background: color-mix(in srgb, var(--k) 35%, #fff); }
 .lanes { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
 .lane { display: flex; flex-direction: column; } .lane ol { flex: 1; display: flex; flex-direction: column; } .lane li { flex: 1 0 auto; }
-.lane.priv { --k: #9a82cf; } .lane.gov { --k: #d3839a; } .lawpath .shared { --k: #64ab90; max-inline-size: 420px; margin-inline: auto !important; }
+.lane.priv { --k: #9a82cf; } .lane.gov { --k: #d3839a; } .lawpath .shared { --k: #64ab90; max-inline-size: 520px; margin-inline: auto !important; }
 .summary .lane h4 { margin: 0 0 10px; padding: 8px; border-radius: 10px; background: color-mix(in srgb, var(--k) 45%, #fff); text-align: center; font-size: 1.2rem; }
 .summary .lawpath .join { margin: 0 auto 16px; padding: 8px 12px; border-radius: 10px; background: #b9e0cf; font-weight: 700; text-align: center; max-inline-size: none; }
 .summary .decide { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
@@ -192,7 +193,7 @@ tbody th { font-weight: 700; }
 .summary .decide li::before { content: none; }
 .decide .no { color: #a11235; font-weight: 600; }
 .summary .decide .yes { background: #b9e0cf; }
-@media (max-width: 480px) { .lanes { gap: 8px; } .summary .lawpath .lane li { padding: 8px 6px; font-size: .92rem; } .lane li b { font-size: 1rem; } }
+@media (max-width: 560px) { .lanes { grid-template-columns: minmax(0, 1fr); } .lane.priv li:last-child::after { content: none; } }
 @media print { .lawpath li, .decide li { break-inside: avoid; } .summary .lawpath li { margin-block-end: 18px; padding: 5px 10px; line-height: 1.3; } .summary .lawpath li::after { font-size: 11px; line-height: 18px; } }
 /* שלושה סוגי אי-שוויון */
 .ineq { display: grid; grid-template-columns: 1fr 2fr; gap: 14px; }
@@ -292,14 +293,45 @@ mark { color: inherit; border-radius: 4px; padding: 0 3px; -webkit-box-decoratio
 mark.j { background: #cfe4ff; } mark.d { background: #c9f2cd; }
 .summary .marks { margin: 12px 0 0; max-inline-size: none; }
 
+/* חלק מקופל: שורה שנראית כמו כפתור, ובסופה "לחצו לפתיחה" */
+.fold > summary { display: flex; align-items: center; justify-content: space-between; gap: 10px 18px; padding: 14px 20px; border: 2px solid var(--s); border-radius: 16px; background: var(--band); color: var(--ink); cursor: pointer; list-style: none; box-shadow: 0 4px 0 color-mix(in srgb, var(--s) 55%, #fff); transition: transform .12s, box-shadow .12s; }
+.fold > summary::-webkit-details-marker { display: none; }
+.fold > summary:hover { filter: brightness(.97); transform: translateY(2px); box-shadow: 0 2px 0 color-mix(in srgb, var(--s) 55%, #fff); }
+.fold-t { font: 600 1.25rem/1.3 var(--head); }
+.fold-btn { flex: none; display: inline-flex; align-items: center; gap: 10px; padding: 6px 16px; border-radius: 99px; background: var(--s); color: #fff; font: 700 1rem/1.4 var(--body); white-space: nowrap; }
+.fold-btn::before { content: 'לחצו לפתיחה'; }
+.fold-btn::after { content: ''; inline-size: 9px; block-size: 9px; border: solid #fff; border-width: 0 3px 3px 0; transform: translateY(-3px) rotate(45deg); }
+.fold[open] > summary > .fold-btn::before { content: 'סגירה'; }
+.fold[open] > summary > .fold-btn::after { transform: translateY(3px) rotate(-135deg); }
+.fold { margin: 22px 0; }
+.fold-in { padding-block-start: 18px; }
+.summary > .folded { background: none; padding: 0; margin-block-end: 18px; overflow: visible; border-radius: 16px; }
+.summary > .folded:has(> [open]) { background: var(--paper); }
+.folded > .fold { margin: 0; }
+.folded .fold-in { padding: 20px clamp(18px, 3vw, 36px) clamp(18px, 2.6vw, 30px); }
+.summary .folded h2 { display: block; margin: 0; padding: 0; background: none; font-size: clamp(1.25rem, 2.6vw, 1.6rem); }
+.folded h2 small { font: 400 1rem/1.3 var(--body); white-space: nowrap; margin-inline-start: 8px; }
+@media (max-width: 480px) { .fold > summary { flex-wrap: wrap; padding: 12px 14px; } }
+
+/* כותרת של חלק גדול בתוך נושא, הרחבה, ציטוט וחיצים */
+.summary h3.part { margin: 44px 0 16px; padding: 11px 18px; border-radius: 12px; background: var(--band); color: var(--ink); font-size: 1.5rem; }
+h3.part:focus { outline: none; }
+.abroad { max-inline-size: 70ch; margin: 14px 0 20px; padding: 10px 16px; border: 2px dashed #b9b3cf; border-radius: 12px; background: #faf9fd; font-size: 1rem; }
+.abroad > b { color: var(--soft); }
+.summary .abroad p { margin: 0; }
+.quote { margin: 14px 0 18px; padding: 18px 22px; border-radius: 16px; background: var(--band); text-align: center; }
+.quote blockquote { margin: 0; font: 600 1.4rem/1.45 var(--head); text-wrap: balance; }
+.quote figcaption { margin-block-start: 6px; color: var(--soft); font-size: 1rem; }
+.arr { display: inline-block; vertical-align: middle; inline-size: 74px; margin-inline-start: 6px; }
+.arr.down { inline-size: 26px; }
+.summary .arr svg { display: block; inline-size: 100%; margin: 0; }
+
 /* מושגים ושאלות לתרגול */
-.terms-head { display: contents; }
 .terms-head button, .finish button { border: 2px solid var(--s, var(--c)); background: var(--paper); color: var(--s, var(--c)); border-radius: 99px; padding: 6px 20px; font-weight: 700; }
-.terms details { border-block-start: 1px solid var(--line); }
-.terms > p { margin-block-start: 12px; }
-.terms summary { padding: 11px 4px; font-weight: 700; cursor: pointer; }
-.terms summary:hover { color: var(--s); }
-.terms details p { padding: 0 24px 4px; }
+.term { border-block-start: 1px solid var(--line); }
+.term summary { padding: 11px 4px; font-weight: 700; cursor: pointer; }
+.term summary:hover { color: var(--s); }
+.summary .term p { padding: 0 24px 4px; }
 .exams details { background: var(--tint); border-radius: 12px; margin-block-end: 8px; }
 .exams summary { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 16px; padding: 11px 18px; cursor: pointer; border-radius: 12px; }
 .exams summary::-webkit-details-marker { display: none; }
@@ -311,7 +343,7 @@ mark.j { background: #cfe4ff; } mark.d { background: #c9f2cd; }
 .exam-body { padding: 14px 16px 16px; }
 .exam-body iframe { display: block; inline-size: 100%; block-size: min(85vh, 900px); border: 2px solid var(--s); border-radius: 10px; background: #fff; }
 
-/* תרגולון */
+/* שאלות אינטרקטיביות */
 a.print-btn { display: inline-block; text-decoration: none; }
 .q-box { background: var(--tint); border-radius: 16px; padding: clamp(14px, 3vw, 26px); }
 .q-nav { display: flex; flex-wrap: wrap; gap: 8px; margin-block-end: 14px; }
@@ -444,7 +476,7 @@ footer a { color: var(--ink); }
 @page { margin: 14mm 12mm; }
 @media print {
   * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
-  .top, .toc, .finish, .pager, footer, .crumb, .print-btn, .terms-head button, .practice, .quiz, .legend, .howto, .parade, .paper, .handle, #preview-bar { display: none !important; }
+  .top, .toc, .finish, .pager, footer, .crumb, .print-btn, .terms-head, .fold-btn, .fold:not([open]), .practice, .quiz, .legend, .howto, .parade, .paper, .handle, #preview-bar { display: none !important; }
   body { background: #fff; font-size: 10.5pt; line-height: 1.5; }
   body::before { display: none; }
   .unit-head { min-block-size: 0; padding: 14px 20px; border-radius: 12px; }
