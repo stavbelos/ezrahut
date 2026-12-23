@@ -123,6 +123,7 @@
           <p class="crumb"><a href="#/">כל היחידות</a> / יחידה ${i + 1}</p>
           <h1>${esc(u.title)}</h1>
           <p>${esc(u.intro)}</p>
+          <a class="print-btn" href="#/${u.id}/quiz">לתרגולון</a>
           <button type="button" class="print-btn" data-print>הדפסת היחידה</button>
           ${(window.DRAWERS || {})[u.id] ? '<button type="button" class="print-btn box-open" aria-controls="box">פתיחת המגירון</button>' : ''}
           <span class="art">${ART[u.id]}</span>
@@ -132,7 +133,8 @@
             <h2>ביחידה הזו</h2>
             <ol>${u.subs.map(s => `<li><a href="#/${u.id}/${s.id}" data-sub="${s.id}">${esc(s.title)}</a></li>`).join('')}
             <li><a href="#/${u.id}/terms" data-sub="terms">מושגים לתרגול</a></li>
-            ${QUESTIONS[u.id].length ? `<li><a href="#/${u.id}/practice" data-sub="practice">שאלות מבחינות הבגרות</a></li>` : ''}</ol>
+            ${QUESTIONS[u.id].length ? `<li><a href="#/${u.id}/practice" data-sub="practice">שאלות מבחינות הבגרות</a></li>` : ''}
+            <li><a href="#/${u.id}/quiz" data-sub="quiz">תרגולון</a></li></ol>
           </nav>
           <article class="summary">
             ${u.subs.map((s, n) => `<section id="s-${s.id}" data-sec="${s.id}"><h2 tabindex="-1"><span class="n" aria-hidden="true">${n + 1}</span>${esc(s.title)}</h2>${render(bodyOf(u, s))}</section>`).join('')}
@@ -142,6 +144,11 @@
               ${u.terms.map(([t, d]) => `<details><summary>${esc(t)}</summary><p>${esc(d)}</p></details>`).join('')}
             </section>
             ${practice(u)}
+            <section id="s-quiz" data-sec="quiz" class="quiz">
+              <h2 tabindex="-1">תרגולון</h2>
+              <p>קראו את האירוע ובנו תשובה מלאה בארבעה צעדים: ציון, הצגה, ציטוט והסבר. בכל צעד רק תשובה אחת נכונה.</p>
+              <div class="q-box"></div>
+            </section>
             <div class="finish">
               <button type="button" id="done" aria-pressed="${!!done[u.id]}">${done[u.id] ? 'סיימתי את היחידה ✓' : 'סימון: סיימתי את היחידה'}</button>
               <button type="button" class="plain" data-print>הדפסת היחידה</button>
@@ -155,6 +162,7 @@
         </div>
       </div>`;
 
+    if (window.mountQuiz) window.mountQuiz(main.querySelector('.q-box'), u.id);
     main.querySelector('#done').onclick = e => {
       done[u.id] = !done[u.id];
       store.set('ezrahut-done', done);
