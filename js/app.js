@@ -84,10 +84,10 @@
   function drawers(u) {
     const list = (window.DRAWERS || {})[u.id] || [];
     if (!list.length) return '';
-    return `<button type="button" class="box-tab" aria-expanded="false" aria-controls="box"><span aria-hidden="true"></span>מגירות</button>
+    return `<button type="button" class="box-tab" aria-expanded="false" aria-controls="box"><span aria-hidden="true"></span>מגירון</button>
       <aside class="box" id="box" tabindex="-1" aria-labelledby="box-title">
-        <div class="box-top"><h2 id="box-title">מגירות</h2><button type="button" class="box-close" aria-label="סגירת המגירות">×</button></div>
-        <p>פותחים מגירה ורואים מה אפשר לענות.</p>
+        <div class="box-top"><h2 id="box-title">מגירון</h2><button type="button" class="box-close" aria-label="סגירת המגירון">×</button></div>
+        <p>אפשרויות התשובה בשאלה על...</p>
         ${list.map(([name, ask, sub, items, kind]) => `<details class="dr${kind ? ' k-' + kind : ''}"><summary><span>${esc(name)}</span><small aria-label="${items.length} אפשרויות">${items.length}</small></summary>
           <div class="dr-in"><p>"${esc(ask)}"</p><ul>${items.map(x => { const [a, b] = x.split(' :: '); return `<li><b>${esc(a)}</b>${b ? ` <small>${esc(b)}</small>` : ''}</li>`; }).join('')}</ul><a href="#/${u.id}/${sub}" data-go="${sub}">להסבר המלא</a></div></details>`).join('')}
       </aside>`;
@@ -124,7 +124,7 @@
           <h1>${esc(u.title)}</h1>
           <p>${esc(u.intro)}</p>
           <button type="button" class="print-btn" data-print>הדפסת היחידה</button>
-          ${(window.DRAWERS || {})[u.id] ? '<button type="button" class="print-btn box-open" aria-controls="box">פתיחת המגירות</button>' : ''}
+          ${(window.DRAWERS || {})[u.id] ? '<button type="button" class="print-btn box-open" aria-controls="box">פתיחת המגירון</button>' : ''}
           <span class="art">${ART[u.id]}</span>
         </header>
         <div class="cols">
