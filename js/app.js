@@ -59,14 +59,15 @@
   }
 
   /* ---------- עמוד יחידה ---------- */
+  /* חלק מקופל בתחתית היחידה: הכותרת היא כפתור, והתוכן נפתח בלחיצה */
+  const fold = (id, title, note, body) => `<section id="s-${id}" data-sec="${id}" class="${id} folded"><details class="fold"><summary><h2 class="fold-t">${title} <small>${note}</small></h2><span class="fold-btn" aria-hidden="true"></span></summary><div class="fold-in">${body}</div></details></section>`;
+
   function practice(u) {
     if (!QUESTIONS[u.id].length) return '';
-    return `<section id="s-practice" data-sec="practice" class="practice">
-      <h2 tabindex="-1">שאלות מבחינות הבגרות</h2>
-      <p>בחרו שאלה, והשאלון המקורי של משרד החינוך ייפתח בעמוד המתאים. אין בו תשובות.</p>
+    return fold('practice', 'שאלות מבחינות הבגרות', QUESTIONS[u.id].length + ' שאלות', `
+      <p>בחרו שאלה, והשאלון המקורי של משרד החינוך ייפתח בעמוד המתאים.</p>
       <div class="exams">${QUESTIONS[u.id].map(q => `<details data-exam="${q.href}"><summary><b>${esc(q.topic)}</b> <small>${q.when}</small></summary>
-        <div class="exam-body"><p>חפשו את <strong>שאלה ${q.n}</strong> בעמוד ${q.page} של השאלון.${q.passage ? ` היא מתבססת על הקטע שבעמוד ${q.passage}.` : ''} <a href="${q.href}" target="_blank" rel="noopener">פתיחת השאלון בחלון חדש</a></p></div></details>`).join('')}</div>
-    </section>`;
+        <div class="exam-body"><p>חפשו את <strong>שאלה ${q.n}</strong> בעמוד ${q.page} של השאלון.${q.passage ? ` היא מתבססת על הקטע שבעמוד ${q.passage}.` : ''} <a href="${q.href}" target="_blank" rel="noopener">פתיחת השאלון בחלון חדש</a></p></div></details>`).join('')}</div>`);
   }
 
   /* השאלון נטען רק כשפותחים שאלה. בטלפונים שאינם מציגים PDF בתוך עמוד נשאר הקישור */
@@ -123,7 +124,7 @@
           <p class="crumb"><a href="#/">כל היחידות</a> / יחידה ${i + 1}</p>
           <h1>${esc(u.title)}</h1>
           <p>${esc(u.intro)}</p>
-          <a class="print-btn" href="#/${u.id}/quiz">לתרגולון</a>
+          <a class="print-btn" href="#/${u.id}/quiz">שאלות אינטרקטיביות</a>
           <button type="button" class="print-btn" data-print>הדפסת היחידה</button>
           ${(window.DRAWERS || {})[u.id] ? '<button type="button" class="print-btn box-open" aria-controls="box">פתיחת המגירון</button>' : ''}
           <span class="art">${ART[u.id]}</span>
@@ -133,22 +134,19 @@
             <h2>ביחידה הזו</h2>
             <ol>${u.subs.map(s => `<li><a href="#/${u.id}/${s.id}" data-sub="${s.id}">${esc(s.title)}</a></li>`).join('')}
             <li><a href="#/${u.id}/terms" data-sub="terms">מושגים לתרגול</a></li>
-            ${QUESTIONS[u.id].length ? `<li><a href="#/${u.id}/practice" data-sub="practice">שאלות מבחינות הבגרות</a></li>` : ''}
-            <li><a href="#/${u.id}/quiz" data-sub="quiz">תרגולון</a></li></ol>
+            <li><a href="#/${u.id}/quiz" data-sub="quiz">שאלות אינטרקטיביות לתרגול</a></li>
+            ${QUESTIONS[u.id].length ? `<li><a href="#/${u.id}/practice" data-sub="practice">שאלות מבחינות הבגרות</a></li>` : ''}</ol>
           </nav>
           <article class="summary">
             ${u.subs.map((s, n) => `<section id="s-${s.id}" data-sec="${s.id}"><h2 tabindex="-1"><span class="n" aria-hidden="true">${n + 1}</span>${esc(s.title)}</h2>${render(bodyOf(u, s))}</section>`).join('')}
-            <section id="s-terms" data-sec="terms" class="terms">
-              <div class="terms-head"><h2 tabindex="-1">מושגים לתרגול</h2><button type="button" id="toggle-all">הצגת כל ההגדרות</button></div>
+            ${fold('terms', 'מושגים לתרגול', u.terms.length + ' מושגים', `
               <p>נסו להגדיר את המושג בעל פה, ואז פתחו ובדקו.</p>
-              ${u.terms.map(([t, d]) => `<details><summary>${esc(t)}</summary><p>${esc(d)}</p></details>`).join('')}
-            </section>
-            ${practice(u)}
-            <section id="s-quiz" data-sec="quiz" class="quiz">
-              <h2 tabindex="-1">תרגולון</h2>
+              <p class="terms-head"><button type="button" id="toggle-all">הצגת כל ההגדרות</button></p>
+              ${u.terms.map(([t, d]) => `<details class="term"><summary>${esc(t)}</summary><p>${esc(d)}</p></details>`).join('')}`)}
+            ${fold('quiz', 'שאלות אינטרקטיביות לתרגול', window.QUIZ[u.id].length + ' שאלות', `
               <p>שאלות אירוע במבנה של בחינת הבגרות. קראו את הקטע ובנו תשובה מלאה בארבעה צעדים: ציון, הצגה, ציטוט והסבר. בכל צעד רק תשובה אחת נכונה.</p>
-              <div class="q-box"></div>
-            </section>
+              <div class="q-box"></div>`)}
+            ${practice(u)}
             <div class="finish">
               <button type="button" id="done" aria-pressed="${!!done[u.id]}">${done[u.id] ? 'סיימתי את היחידה ✓' : 'סימון: סיימתי את היחידה'}</button>
               <button type="button" class="plain" data-print>הדפסת היחידה</button>
@@ -171,7 +169,7 @@
     };
     const all = main.querySelector('#toggle-all');
     all.onclick = () => {
-      const ds = [...main.querySelectorAll('.terms details')], open = ds.some(d => !d.open);
+      const ds = [...main.querySelectorAll('.term')], open = ds.some(d => !d.open);
       ds.forEach(d => d.open = open);
       all.textContent = open ? 'הסתרת כל ההגדרות' : 'הצגת כל ההגדרות';
     };
@@ -182,8 +180,10 @@
   function goTo(sub) {
     const el = document.getElementById('s-' + sub);
     if (!el) return;
+    const box = el.querySelector(':scope > .fold');
+    if (box) box.open = true;
     el.scrollIntoView();
-    el.querySelector('h2').focus({ preventScroll: true });
+    (box ? box.querySelector('summary') : el.querySelector('h2') || el).focus({ preventScroll: true });
   }
 
   function markCurrent() {
@@ -213,7 +213,7 @@
   }
 
   /* ---------- חיפוש ---------- */
-  const norm = s => s.replace(/[\u0591-\u05C7*#>|!%=+~&]|::/g, '').replace(/[״“”]/g, '"').replace(/[׳’]/g, "'").replace(/[־–]/g, '-').toLowerCase();
+  const norm = s => s.replace(/[\u0591-\u05C7*#>|!%=+~&^<]|::|\{[^}]*\}/g, '').replace(/[״“”]/g, '"').replace(/[׳’]/g, "'").replace(/[־–]/g, '-').toLowerCase();
   const index = UNITS.flatMap(u => [
     { title: u.title, where: 'יחידה', href: '#/' + u.id, hay: norm(u.title), raw: u.intro, w: 4 },
     ...u.terms.map(t => ({ title: t[0], where: 'מושג · ' + u.title, href: `#/${u.id}/terms`, hay: norm(t.join(' ')), raw: t[1], w: 2 })),
@@ -271,7 +271,7 @@
   new ResizeObserver(measure).observe(bar); measure();
 
   /* ---------- סרגל היחידות: מעבר מכל עמוד לכל עמוד ---------- */
-  const SHORT = { background: 'הרקע להקמה', declaration: 'המגילה', 'jewish-state': 'מאפיינים יהודיים', visions: 'עמדות', diaspora: 'תפוצות', nationalism: 'לאומיות', minorities: 'מיעוטים', rights: 'זכויות', principles: 'עקרונות', economy: 'כלכלה', globalization: 'גלובליזציה', constitution: 'חוקה', knesset: 'הכנסת', government: 'הממשלה', judiciary: 'הרשות השופטת', boundaries: 'גבולות' };
+  const SHORT = { background: 'הרקע להקמה', declaration: 'המגילה', 'jewish-state': 'מאפיינים יהודיים', visions: 'עמדות', diaspora: 'תפוצות', nationalism: 'לאומיות', minorities: 'מיעוטים', rights: 'זכויות', principles: 'עקרונות', economy: 'גישות', globalization: 'גלובליזציה', constitution: 'יסודות', knesset: 'הכנסת', government: 'הממשלה', judiciary: 'הרשות השופטת', boundaries: 'גבולות' };
   const nav = document.getElementById('units-nav'), menuBtn = document.querySelector('.menu-btn');
   nav.innerHTML = '<a href="#/" data-unit="">דף הבית</a>' + UNITS.map(u => `<a href="#/${u.id}" data-unit="${u.id}" title="${esc(u.title)}" style="${colors(u)}">${esc(SHORT[u.id] || u.title)}</a>`).join('');
   const openMenu = on => { nav.classList.toggle('open', on); menuBtn.setAttribute('aria-expanded', on); };
@@ -298,4 +298,7 @@
   addEventListener('hashchange', route);
   document.querySelector('.skip').onclick = e => { e.preventDefault(); main.focus(); };
   route();
+  /* בכניסה ישירה לנושא: הגופנים נטענים אחרי הגלילה ומזיזים את העמוד, ולכן גוללים שוב */
+  const direct = location.hash;
+  if (direct.split('/')[2]) document.fonts.ready.then(() => setTimeout(() => { if (location.hash === direct) goTo(direct.split('/')[2]); }, 60));
 })();

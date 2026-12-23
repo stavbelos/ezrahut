@@ -1,4 +1,4 @@
-/* התרגולון: שאלת אירוע כמו בבחינת הבגרות, ואחריה ציון, הצגה, ציטוט והסבר.
+/* שאלות אינטרקטיביות לתרגול: שאלת אירוע כמו בבחינת הבגרות, ואחריה ציון, הצגה, ציטוט והסבר.
    השאלות נמצאות ב-data/quiz.js, והגדרות המושגים ב-data/concepts.js */
 window.mountQuiz = function (host, unitId) {
   const { esc } = window.Site;
@@ -41,7 +41,7 @@ window.mountQuiz = function (host, unitId) {
     const event = esc(q.event), quote = esc(q.steps[2].opts[0]);
     const show = (i, o) => i === 2 ? `"${esc(q.steps[i].opts[o])}"` : esc(q.steps[i].opts[o]);
     host.innerHTML = `
-      <nav class="q-nav" aria-label="שאלות התרגולון">${list.map((_, i) => `<button type="button" data-q="${i}"${i === at ? ' aria-current="step"' : ''}${state[i].step === TOTAL ? ' class="ok"' : ''} aria-label="שאלה ${i + 1}${state[i].step === TOTAL ? ', הושלמה' : ''}">${i + 1}</button>`).join('')}</nav>
+      <nav class="q-nav" aria-label="מעבר בין השאלות">${list.map((_, i) => `<button type="button" data-q="${i}"${i === at ? ' aria-current="step"' : ''}${state[i].step === TOTAL ? ' class="ok"' : ''} aria-label="שאלה ${i + 1}${state[i].step === TOTAL ? ', הושלמה' : ''}">${i + 1}</button>`).join('')}</nav>
       <h3 class="q-title" tabindex="-1">שאלה ${at + 1} מתוך ${list.length}</h3>
       <p class="q-event">${s.step > 2 ? event.replace(quote, `<mark>${quote}</mark>`) : event}</p>
       <p class="q-task">ציינו והציגו ${esc(q.what)}. הסבירו את תשובתכם על פי הקטע.</p>
@@ -53,7 +53,7 @@ window.mountQuiz = function (host, unitId) {
           <p class="q-msg" role="status">${s.wrong.length ? `<b>לא מדויק.</b> ${esc(st.miss(s.wrong[s.wrong.length - 1]))}` : ''}</p></div></li>`;
       }).join('')}</ol>
       ${s.step === TOTAL ? `<div class="q-end"><p role="status">${finished
-        ? `<b>סיימתם את התרגולון!</b> ${state.reduce((n, x) => n + x.clean, 0)} מתוך ${list.length * TOTAL} צעדים נענו נכון בניסיון הראשון.`
+        ? `<b>סיימתם את כל השאלות!</b> ${state.reduce((n, x) => n + x.clean, 0)} מתוך ${list.length * TOTAL} צעדים נענו נכון בניסיון הראשון.`
         : '<b>כל הכבוד!</b> ארבעת הצעדים יחד הם תשובה מלאה, כמו בבחינה.'}</p>
         <button type="button" class="q-next">${finished ? 'תרגול מההתחלה' : 'לשאלה הבאה'}</button></div>` : ''}`;
     if (focus) {
