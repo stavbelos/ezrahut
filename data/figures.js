@@ -283,11 +283,17 @@
 
   /* ---------- שיטת הבחירות: רשימה וחלוקת מושבים ---------- */
   F.ballot = () => fig('רשימה שזכתה ב-10 מושבים: מי נכנס לכנסת?', `<ol class="ballot" aria-label="עשרת הראשונים ברשימה נכנסים לכנסת">${Array.from({ length: 14 }, (_, i) => `<li class="${i < 10 ? 'in' : ''}"><b>${i + 1}</b>${i < 10 ? 'נכנס/ת' : 'בחוץ'}</li>`).join('')}</ol>`, 'הסדר נקבע במפלגה לפני הבחירות. הבוחרים אינם יכולים לשנות אותו בקלפי.');
+  /* 120 כיסאות בחמש שורות. כל כיסא צבוע בצבע הרשימה שיושבת עליו */
   F.proportional = () => {
-    const rows = [['א', 40, 50, '#7fa8e0'], ['ב', 32, 40, '#ef97a9'], ['ג', 16, 20, '#7fc39c'], ['ד', 8, 10, '#f3c777'], ['ה', 2, 0, '#c9cbd6'], ['ו', 2, 0, '#c9cbd6']];
-    return fig('מקולות למושבים: דוגמה דמיונית', `<div class="table-wrap" tabindex="0"><table class="prop"><thead><tr><th scope="col">הרשימה</th><th scope="col">חלקה בקולות</th><th scope="col">מושבים מתוך 120</th></tr></thead><tbody>${rows.map(r => `<tr><th scope="row">${r[0]}</th><td><span class="pbar" style="inline-size:${r[1] * 2}%;background:${r[3]}"></span>${r[1]}%</td><td><span class="pbar" style="inline-size:${r[2] / 1.2 * 1.6}%;background:${r[3]}"></span>${r[2]}</td></tr>`).join('')}</tbody></table></div>`, 'רשימות ה ו-ו לא עברו את אחוז החסימה. לכן 120 המושבים מתחלקים רק בין ארבע הרשימות האחרות, לפי היחס ביניהן, וכל אחת מקבלת מעט יותר מחלקה בכלל הקולות.');
+    const lists = [['א', 40, 'b'], ['ב', 30, 'k'], ['ג', 20, 'g'], ['ד', 10, 'y']];
+    const seats = [16, 20, 24, 28, 32].flatMap((n, row) => Array.from({ length: n }, (_, i) => { const a = Math.PI * i / (n - 1), q = 130 + row * 35; return { a, x: 320 + q * Math.cos(a), y: 296 - q * Math.sin(a) }; })).sort((m, n) => m.a - n.a);
+    const owner = lists.flatMap(l => Array(l[1] * 1.2).fill(l[2]));
+    const chair = (s, c) => `<g transform="translate(${s.x.toFixed(1)} ${s.y.toFixed(1)})">${L(c, 'M-6 5v7M6 5v7', 2.4)}${S(c, 'M-7 1v-9q0-4 4-4h6q4 0 4 4v9z')}${S(c, R(-10, 1, 20, 5.5))}</g>`;
+    const hall = draw(seats.map((s, i) => chair(s, owner[i])).join(''), '0 0 640 320', 1.6)
+      .replace('aria-hidden="true"', 'class="chart" role="img" aria-label="120 כיסאות הכנסת: 48 לרשימה א, 36 לרשימה ב, 24 לרשימה ג ו-12 לרשימה ד"')
+      .replace(/<\/svg>$/, '<text x="320" y="262" text-anchor="middle" font-size="58" font-weight="600" fill="#1a2150">120</text><text x="320" y="292" text-anchor="middle" font-size="22" fill="#1a2150">כיסאות בכנסת</text></svg>');
+    return fig('מהקולות לכיסאות: דוגמה דמיונית', `<p><b>כך הצביעו האזרחים:</b></p><div class="vote" role="img" aria-label="רשימה א 40 אחוז, רשימה ב 30 אחוז, רשימה ג 20 אחוז, רשימה ד 10 אחוז">${lists.map(l => `<span style="flex:${l[1]};background:${PENCIL[l[2]][0]};font-size:1.25rem">${l[0]}<br>${l[1]}%</span>`).join('')}</div><p><b>וכך מתחלקים הכיסאות, באותו יחס בדיוק:</b></p>${hall}<ul class="key row" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:6px 10px">${lists.map(l => key(PENCIL[l[2]][1], `${l[0]}: ${l[1] * 1.2} כיסאות`)).join('')}</ul>`, 'לאף רשימה אין 61 כיסאות, ולכן כדי להקים ממשלה כמה רשימות צריכות להתחבר לקואליציה.');
   };
-
   F.offences = () => strip('מי עבר על החוק, ולמה?', [
     ['#1f5fc4', 'פלילית רגילה', 'אדם פרטי, לטובת עצמו'],
     ['#b51d1d', 'שלטונית אישית', 'איש ציבור, לטובת עצמו'],
