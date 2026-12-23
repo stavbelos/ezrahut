@@ -6,6 +6,10 @@
 
   const pair = s => { const n = s.indexOf('::'); return n < 0 ? [s, ''] : [s.slice(0, n).trim(), s.slice(n + 2).trim()]; };
 
+  /* אייקון: ציור בעיפרון אם יש, ואם אין – האימוג'י עצמו */
+  const icon = k => (window.ICON && window.ICON(k)) || k;
+  const ICO = /^([^\u0590-\u05FFa-zA-Z"*(\s]*[^\x00-\x7F\u0590-\u05FF\s][^\u0590-\u05FFa-zA-Z\s]*)\s+(.+)$/;
+
   /* הופך טקסט פשוט לעמוד מעוצב */
   function render(text) {
     const lines = String(text || '').replace(/\r/g, '').split('\n');
@@ -14,7 +18,7 @@
     while (i < lines.length) {
       const l = lines[i].trim();
       if (!l) { i++; continue; }
-      if (l.startsWith('### ')) { html += `<h3>${inline(l.slice(4))}</h3>`; i++; }
+      if (l.startsWith('### ')) { const h = l.slice(4), m = h.match(ICO); html += m ? `<h3 class="with-ico"><span class="ico" aria-hidden="true">${icon(m[1])}</span>${inline(m[2])}</h3>` : `<h3>${inline(h)}</h3>`; i++; }
       else if (l.startsWith('- ')) html += '<ul>' + take(x => x.startsWith('- ')).map(x => `<li>${inline(x.slice(2))}</li>`).join('') + '</ul>';
       else if (/^\d+\.\s/.test(l)) html += '<ol>' + take(x => /^\d+\.\s/.test(x)).map(x => `<li>${inline(x.replace(/^\d+\.\s/, ''))}</li>`).join('') + '</ol>';
       else if (l.startsWith('> ')) { html += `<p class="tip">${inline(l.slice(2))}</p>`; i++; }
@@ -31,8 +35,8 @@
         html += `<div class="mnemo"><p>ראשי תיבות לזכירה: <b>${inline(a)}</b></p><ol>${b.split('|').map(x => { const w = x.trim(), k = w[0]; return `<li><span aria-hidden="true">${esc(k)}</span>${inline(w)}</li>`; }).join('')}</ol></div>`; i++;
       }
       else if (l.startsWith('+ ')) html += '<div class="cards">' + take(x => x.startsWith('+ ')).map(x => {
-        const [a, b] = pair(x.slice(2)), m = a.match(/^([^\u0590-\u05FFa-zA-Z"*(\s]*[^\x00-\x7F\u0590-\u05FF\s][^\u0590-\u05FFa-zA-Z\s]*)\s+(.+)$/);
-        return `<div class="card">${m ? `<span class="ico" aria-hidden="true">${m[1].trim()}</span>` : ''}<h4>${inline(m ? m[2] : a)}</h4><p>${inline(b)}</p></div>`;
+        const [a, b] = pair(x.slice(2)), m = a.match(ICO);
+        return `<div class="card">${m ? `<span class="ico" aria-hidden="true">${icon(m[1])}</span>` : ''}<h4>${inline(m ? m[2] : a)}</h4><p>${inline(b)}</p></div>`;
       }).join('') + '</div>';
       else if (l.startsWith('~ ')) html += '<ol class="steps">' + take(x => x.startsWith('~ ')).map(x => { const [a, b] = pair(x.slice(2)); return `<li><b>${inline(a)}</b><span>${inline(b)}</span></li>`; }).join('') + '</ol>';
       else if (l.startsWith('& ')) { html += `<p class="example"><b>דוגמה</b> ${inline(l.slice(2))}</p>`; i++; }
