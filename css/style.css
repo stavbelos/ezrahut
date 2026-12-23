@@ -321,6 +321,7 @@ a.print-btn { display: inline-block; text-decoration: none; }
 .summary .q-box .q-title { margin: 0 0 8px; }
 .q-title:focus, .q-ask:focus { outline: none; }
 .summary .q-event { background: #fff; border-radius: 12px; padding: 14px 18px; margin: 0 0 16px; max-inline-size: none; }
+.summary .q-task { margin: 0 0 14px; max-inline-size: none; font-weight: 500; }
 .q-event mark { background: #ffe9a8; }
 .summary .q-steps { list-style: none; margin: 0; padding: 0; }
 .summary .q-steps > li { display: grid; grid-template-columns: 4.4rem 1fr; gap: 4px 14px; padding: 10px 0; margin: 0; border-block-start: 1px solid var(--line); }
