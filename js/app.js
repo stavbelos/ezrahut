@@ -45,7 +45,7 @@
 
   /* ---------- עמוד יחידה ---------- */
   /* חלק מקופל בתחתית היחידה: הכותרת היא כפתור, והתוכן נפתח בלחיצה */
-  const fold = (id, title, note, body) => `<section id="s-${id}" data-sec="${id}" class="${id} folded"><details class="fold"><summary><h2 class="fold-t">${title} <small>${note}</small></h2><span class="fold-btn" aria-hidden="true"></span></summary><div class="fold-in">${body}</div></details></section>`;
+  const fold = (id, title, note, body) => `<section id="s-${id}" data-sec="${id}" class="${id} folded"><details class="fold"><summary><span class="fold-art">${window.ICON(id)}</span><h2 class="fold-t">${title} <small>${note}</small></h2><span class="fold-btn" aria-hidden="true"></span></summary><div class="fold-in">${body}</div></details></section>`;
 
   function practice(u) {
     if (!QUESTIONS[u.id].length) return '';
