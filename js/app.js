@@ -1,23 +1,8 @@
 (function () {
   const { esc, render, DRAFT_KEY, store } = window.Site;
   const UNITS = window.UNITS, { THEME, ART, QUESTIONS } = window;
-  /* צבעי היחידה ורקע מצויר מתוך האיור שלה */
+  /* צבעי היחידה */
   const colors = u => { const t = THEME[u.id]; const m = c => `color-mix(in srgb, ${c} 72%, #5a5f85)`; const b = c => `color-mix(in srgb, ${c} 21%, #fff)`; return `--b1:${b(t[0])};--b2:${b(t[1])};--b3:${b(t[2])};--c:${m(t[0])};--c2:${m(t[1])};--c3:${m(t[2])};--hi:color-mix(in srgb, ${t[3]} 68%, #fff)`; };
-  const pattern = u => {
-    const a = ART[u.id].replace(/^<svg[^>]*>|<\/svg>$/g, '');
-    return `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="380" height="330"><g transform="translate(14 18) rotate(-9 80 60)">${a}</g><g transform="translate(204 182) rotate(8 80 60)">${a}</g></svg>`)}")`;
-  };
-  /* רקע דף הבית: כל האייקונים של היחידות, בשורות מוזזות */
-  const homePattern = () => {
-    let g = '';
-    UNITS.forEach((u, i) => {
-      const a = ART[u.id].replace(/^<svg[^>]*>|<\/svg>$/g, '');
-      const col = i % 5, row = Math.floor(i / 5);
-      const x = col * 140 + (row % 2) * 70 + 8, y = row * 120 + 14, r = (i % 3 - 1) * 9;
-      g += `<g transform="translate(${x} ${y}) scale(.62) rotate(${r} 80 60)">${a}</g>`;
-    });
-    return `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="700" height="360">${g}</svg>`)}")`;
-  };
   const preview = new URLSearchParams(location.search).has('preview');
   const published = window.MY_CONTENT || { text: {} };
   const content = preview ? store.get(DRAFT_KEY, published) : published;
@@ -39,8 +24,8 @@
           <h1>אזרחות לבגרות</h1>
           <p class="progress"><span class="bar"><span style="inline-size:${n / UNITS.length * 100}%"></span></span>${n ? `סיימתם ${n} מתוך ${UNITS.length} יחידות` : `${UNITS.length} יחידות מחכות לכם`}</p>
         </div>
+        <div class="hero-art" aria-hidden="true">${ART.declaration}${ART.knesset}${ART.judiciary}</div>
       </section>
-      <div class="parade" aria-hidden="true">${UNITS.map(u => `<span style="${colors(u)}">${ART[u.id]}</span>`).join('')}</div>
       <section class="chest" aria-label="יחידות הלימוד">
         ${UNITS.map((u, i) => `
           <a class="drawer" href="#/${u.id}" style="${colors(u)}">
@@ -138,7 +123,7 @@
             ${QUESTIONS[u.id].length ? `<li><a href="#/${u.id}/practice" data-sub="practice">שאלות מבחינות הבגרות</a></li>` : ''}</ol>
           </nav>
           <article class="summary">
-            ${u.subs.map((s, n) => `<section id="s-${s.id}" data-sec="${s.id}"><h2 tabindex="-1"><span class="n" aria-hidden="true">${n + 1}</span>${esc(s.title)}</h2>${render(bodyOf(u, s))}</section>`).join('')}
+            ${u.subs.map(s => `<section id="s-${s.id}" data-sec="${s.id}"><h2 tabindex="-1">${esc(s.title)}</h2>${render(bodyOf(u, s))}</section>`).join('')}
             ${fold('terms', 'מושגים לתרגול', u.terms.length + ' מושגים', `
               <p>נסו להגדיר את המושג בעל פה, ואז פתחו ובדקו.</p>
               <p class="terms-head"><button type="button" id="toggle-all">הצגת כל ההגדרות</button></p>
@@ -173,16 +158,16 @@
       ds.forEach(d => d.open = open);
       all.textContent = open ? 'הסתרת כל ההגדרות' : 'הצגת כל ההגדרות';
     };
-    if (sub) goTo(sub);
+    if (sub) goTo(sub, true);
     markCurrent();
   }
 
-  function goTo(sub) {
+  function goTo(sub, jump) {
     const el = document.getElementById('s-' + sub);
     if (!el) return;
     const box = el.querySelector(':scope > .fold');
     if (box) box.open = true;
-    el.scrollIntoView();
+    el.scrollIntoView({ behavior: jump ? 'instant' : 'auto' });
     (box ? box.querySelector('summary') : el.querySelector('h2') || el).focus({ preventScroll: true });
   }
 
@@ -282,15 +267,12 @@
 
   /* ---------- ניווט ---------- */
   let current = null;
-  const homeBg = homePattern();
   function route() {
     const [id, sub] = location.hash.replace(/^#\/?/, '').split('/').map(decodeURIComponent);
     const u = UNITS.find(x => x.id === id);
     markUnit(u ? u.id : id || '');
     if (u && current === u.id) { if (sub) goTo(sub); else scrollTo(0, 0); return; }
     current = u ? u.id : null;
-    document.body.style.setProperty('--page', u ? `color-mix(in srgb, ${THEME[u.id][3]} 32%, #fff)` : '');
-    document.body.style.setProperty('--pattern', u ? pattern(u) : id ? 'none' : homeBg);
     document.body.classList.toggle('home', !u && !id);
     scrollTo(0, 0);
     if (u) unit(u, sub); else if (id === 'glossary') glossary(); else home();
@@ -300,5 +282,5 @@
   route();
   /* בכניסה ישירה לנושא: הגופנים נטענים אחרי הגלילה ומזיזים את העמוד, ולכן גוללים שוב */
   const direct = location.hash;
-  if (direct.split('/')[2]) document.fonts.ready.then(() => setTimeout(() => { if (location.hash === direct) goTo(direct.split('/')[2]); }, 60));
+  if (direct.split('/')[2]) document.fonts.ready.then(() => setTimeout(() => { if (location.hash === direct) goTo(direct.split('/')[2], true); }, 200));
 })();
