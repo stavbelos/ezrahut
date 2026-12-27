@@ -22,7 +22,7 @@
       if (l.startsWith('## ')) { const m = l.slice(3).match(/^(.+?)\s*(?:\{#([\w-]+)\})?$/); html += `<h3 class="part"${m[2] ? ` id="s-${m[2]}" tabindex="-1"` : ''}>${inline(m[1])}</h3>`; i++; }
       else if (l.startsWith('<<< ')) { html += `<details class="fold"><summary><span class="fold-t">${inline(l.slice(4))}</span><span class="fold-btn" aria-hidden="true"></span></summary><div class="fold-in">`; i++; }
       else if (l === '>>>') { html += '</div></details>'; i++; }
-      else if (l.startsWith('^ ')) { html += `<aside class="abroad"><b>להרחבה: במדינות אחרות</b><p>${inline(l.slice(2))}</p></aside>`; i++; }
+      else if (l.startsWith('^ ')) { html += `<aside class="abroad" role="note"><b>להרחבה: במדינות אחרות</b><p>${inline(l.slice(2))}</p></aside>`; i++; }
       else if (l.startsWith('" ')) { const [a, b] = pair(l.slice(2)); html += `<figure class="quote"><blockquote>"${inline(a)}"</blockquote><figcaption>${inline(b)}</figcaption></figure>`; i++; }
       else if (l.startsWith('### ')) { const h = l.slice(4), m = h.match(ICO); html += m ? `<h3 class="with-ico"><span class="ico" aria-hidden="true">${icon(m[1])}</span>${inline(m[2])}</h3>` : `<h3>${inline(h)}</h3>`; i++; }
       else if (l.startsWith('- ')) html += '<ul>' + take(x => x.startsWith('- ')).map(x => `<li>${inline(x.slice(2))}</li>`).join('') + '</ul>';

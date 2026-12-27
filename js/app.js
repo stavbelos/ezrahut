@@ -158,6 +158,9 @@
       ds.forEach(d => d.open = open);
       all.textContent = open ? 'הסתרת כל ההגדרות' : 'הצגת כל ההגדרות';
     };
+    /* כותרת קטנה שבאה מיד אחרי כותרת הנושא: קורא המסך מקבל רמות רצופות */
+    let level = 1;
+    main.querySelectorAll('h1, h2, h3, h4').forEach(h => { const n = +h.tagName[1]; if (n > level + 1) h.setAttribute('aria-level', level + 1); level = Math.min(n, level + 1); });
     if (sub) goTo(sub, true);
     markCurrent();
   }
@@ -204,7 +207,7 @@
     ...u.terms.map(t => ({ title: t[0], where: 'מושג · ' + u.title, href: `#/${u.id}/terms`, hay: norm(t.join(' ')), raw: t[1], w: 2 })),
     ...u.subs.map(s => ({ title: s.title, where: u.title, href: `#/${u.id}/${s.id}`, hay: norm(s.title + ' ' + bodyOf(u, s).replace(/^\s*@\S+\s*$/gm, '')), raw: '', w: 3 }))
   ]);
-  const form = document.getElementById('search'), input = form.querySelector('input'), results = document.getElementById('results');
+  const form = document.getElementById('search'), input = form.querySelector('input'), results = document.getElementById('results'), found = document.getElementById('found');
   function search() {
     const q = norm(input.value.trim());
     if (q.length < 2) { results.hidden = true; return; }
@@ -215,6 +218,7 @@
       ? hits.map(({ x }) => `<li><a href="${x.href}"><b>${esc(x.title)}</b><small>${esc(x.where)}</small></a></li>`).join('')
       : '<li class="none">לא נמצאו תוצאות. נסו מילה אחרת או קצרה יותר.</li>';
     results.hidden = false;
+    found.textContent = hits.length ? `נמצאו ${hits.length} תוצאות` : 'לא נמצאו תוצאות';
   }
   input.oninput = search;
   input.onfocus = search;
@@ -252,7 +256,7 @@
 
   /* גובה הכותרת העליונה משתנה בין מסכים */
   const bar = document.querySelector('.top');
-  const measure = () => document.documentElement.style.setProperty('--top', bar.offsetHeight + 'px');
+  const measure = () => document.documentElement.style.setProperty('--top', (getComputedStyle(bar).position === 'sticky' ? bar.offsetHeight : 0) + 'px');
   new ResizeObserver(measure).observe(bar); measure();
 
   /* ---------- סרגל היחידות: מעבר מכל עמוד לכל עמוד ---------- */
@@ -266,7 +270,7 @@
   const markUnit = id => nav.querySelectorAll('a').forEach(a => a.dataset.unit === id ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
 
   /* ---------- ניווט ---------- */
-  let current = null;
+  let current = null, moved = false;
   function route() {
     const [id, sub] = location.hash.replace(/^#\/?/, '').split('/').map(decodeURIComponent);
     const u = UNITS.find(x => x.id === id);
@@ -276,6 +280,9 @@
     document.body.classList.toggle('home', !u && !id);
     scrollTo(0, 0);
     if (u) unit(u, sub); else if (id === 'glossary') glossary(); else home();
+    /* אחרי מעבר עמוד המיקוד עובר לתוכן, כדי שקורא מסך ומקלדת ימשיכו מראש העמוד החדש */
+    if (moved && !(u && sub)) main.focus({ preventScroll: true });
+    moved = true;
   }
   addEventListener('hashchange', route);
   document.querySelector('.skip').onclick = e => { e.preventDefault(); main.focus(); };
