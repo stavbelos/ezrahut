@@ -72,6 +72,7 @@ window.mountQuiz = function (host, unitId) {
     }
     if (!opt) return;
     const s = state[at], o = +opt.dataset.o;
+    if (!s.wrong.length && window.trackStep) window.trackStep(unitId, at + 1, list[at].steps[s.step].name, !o);
     if (o) { s.wrong.push(o); return draw('.q-opts button:not([disabled])'); }
     if (!s.wrong.length) s.clean++;
     s.wrong = [];
